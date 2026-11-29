@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "../DoctorPrescription.css";
 
@@ -45,6 +46,11 @@ function DoctorPrescriptionPage() {
         }
     };
 
+    // PRINT MEDICINE RECEIPT
+    const printReceipt = () => {
+        window.print();
+    };
+
     return (
 
         <div className="doctor-prescription-page">
@@ -54,12 +60,12 @@ function DoctorPrescriptionPage() {
                 <h1>Digital Medicine Receipt</h1>
 
                 <p>
-                    View patient information and prescribed medicines.
+                    View and print patient medicine receipt.
                 </p>
 
             </div>
 
-            <h2>Generate Digital Medicine Receipt</h2>
+            <h2>Display Digital Medicine Receipt</h2>
 
             <div className="prescription-search">
 
@@ -73,7 +79,7 @@ function DoctorPrescriptionPage() {
                 />
 
                 <button onClick={getReceipt}>
-                    Generate Receipt
+                    Display Receipt
                 </button>
 
             </div>
@@ -141,6 +147,13 @@ function DoctorPrescriptionPage() {
                         </div>
 
                     ))}
+
+                    <button
+                        className="print-button"
+                        onClick={printReceipt}
+                    >
+                        Print Receipt
+                    </button>
 
                 </div>
 
