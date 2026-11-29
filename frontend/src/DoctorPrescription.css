@@ -1,0 +1,217 @@
+
+.doctor-prescription-page {
+    padding: 30px;
+    background-color: #f0f6ff;
+    min-height: 100vh;
+}
+
+.prescription-header {
+    background: linear-gradient(110deg, #1552b5, #287bea);
+    color: white;
+    padding: 40px 50px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.prescription-header h1 {
+    color: white;
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.prescription-header p {
+    color: white;
+    margin: 0;
+}
+
+.doctor-prescription-page > h2 {
+    color: #1e40af;
+    margin-bottom: 20px;
+}
+
+.prescription-search {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid #bfdbfe;
+}
+
+.prescription-search label {
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.prescription-search input {
+    padding: 10px;
+    border: 1px solid #93c5fd;
+    border-radius: 5px;
+}
+
+.prescription-search button,
+.print-button {
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.prescription-search button:hover,
+.print-button:hover {
+    background-color: #1d4ed8;
+}
+
+.receipt-message {
+    color: #dc2626;
+    margin: 15px 0;
+}
+
+/* RECEIPT DESIGN */
+.receipt-details {
+    background: white;
+    width: 360px;
+    max-width: 100%;
+    margin: 30px auto;
+    padding: 25px 22px;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.receipt-details h2 {
+    color: #222;
+    text-align: center;
+    font-size: 19px;
+    margin: 0 0 5px;
+    text-transform: uppercase;
+}
+
+.receipt-details h3 {
+    color: #222;
+    text-align: center;
+    font-size: 14px;
+    margin: 8px 0 15px;
+}
+
+.receipt-details p {
+    color: #333;
+    margin: 9px 0;
+    line-height: 1.4;
+}
+
+.receipt-details hr {
+    border: none;
+    border-top: 1px dashed #555;
+    margin: 16px 0;
+}
+
+.receipt-details > h3:first-of-type {
+    margin-top: 5px;
+}
+
+.receipt-details .receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.receipt-table th,
+.receipt-table td {
+    border: none;
+    border-bottom: 1px dashed #999;
+    padding: 9px 4px;
+    text-align: left;
+    color: #222;
+}
+
+.receipt-table th {
+    background: none;
+    color: #222;
+    border-top: 1px dashed #555;
+    border-bottom: 1px dashed #555;
+}
+
+.receipt-table td {
+    background: none;
+}
+
+.print-button {
+    margin-top: 15px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .prescription-header {
+        padding: 25px;
+    }
+
+    .prescription-header h1 {
+        font-size: 25px;
+    }
+
+    .receipt-details {
+        padding: 20px 15px;
+    }
+}
+
+/* PRINT RECEIPT */
+@media print {
+
+    @page {
+        size: 80mm auto;
+        margin: 5mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .receipt-details,
+    .receipt-details * {
+        visibility: visible;
+    }
+
+    .receipt-details {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 70mm;
+        max-width: 70mm;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        font-size: 11px;
+    }
+
+    .receipt-details h2 {
+        font-size: 16px;
+    }
+
+    .receipt-details h3 {
+        font-size: 12px;
+    }
+
+    .receipt-table th,
+    .receipt-table td {
+        font-size: 10px;
+        padding: 6px 2px;
+    }
+
+    .print-button {
+        display: none;
+    }
+}

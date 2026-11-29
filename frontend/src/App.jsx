@@ -6,6 +6,7 @@ import DoctorAvailability from "./components/DoctorAvailability";
 import NurseMedicalRecordsPage from "./pages/NurseMedicalRecordsPage.jsx";
 import FollowUpAppointmentPage from "./pages/FollowUpAppointmentPage";
 import PatientAvailabilityPage from './pages/patientAvailabilityPage';
+import DoctorPrescriptionPage from "./pages/DoctorPrescriptionPage";
 
 import "./style.css";
 
@@ -19,6 +20,7 @@ function App() {
             <NurseMedicalRecordsPage />
             <FollowUpAppointmentPage />
             <PatientAvailabilityPage />
+            <DoctorPrescriptionPage />
         </div>
     );
 }
