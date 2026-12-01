@@ -1,4 +1,3 @@
-
 import db from "../config/db.js";
 
 // FUNCTION 1: Kunin lahat ng medical records
@@ -42,6 +41,7 @@ export const checkPatient = async (patientId) => {
 };
 
 
+// WBS 2.1.1 – Record Patient Medical Information
 // FUNCTION 4: Mag-save ng bagong medical record
 export const createMedicalRecord = async (data) => {
     const sql = `
@@ -115,6 +115,28 @@ export const updateMedicalRecord = async (id, data) => {
     return result.affectedRows;
 };
 
+// WBS 2.1.1 – Record Patient Medical Information
+// FUNCTION: Kunin lahat ng patients para sa nurse recording form.
+export const getAllPatientsForSelection = async () => {
+    const sql = `
+        SELECT
+            patient_id,
+            first_name,
+            middle_name,
+            last_name,
+            birth_date,
+            gender,
+            address,
+            contact_number
+        FROM patient
+        ORDER BY last_name ASC, patient_id ASC
+    `;
+
+    const [rows] = await db.query(sql);
+    return rows;
+};
+
+// WBS 2.1.1 – Record Patient Medical Information
 // FUNCTION 6: Maghanap ng patient gamit ang ID o pangalan
 export const searchPatients = async (keyword) => {
     const sql = `

@@ -1,24 +1,56 @@
-
 import express from "express";
 import * as medicalRecordController from "../controllers/medicalRecordController.js";
+import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// Search patients
-router.get("/search", medicalRecordController.searchPatients);
+// WBS 2.1.1 – Record Patient Medical Information
+// GET ALL PATIENTS
+router.get(
+    "/patients",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.getPatientsForSelection
+);
 
-// Kunin lahat ng medical records
-router.get("/all", medicalRecordController.getAllRecords);
+// ADD MEDICAL RECORD
+router.post(
+    "/add",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.addRecord
+);
 
-// Kunin ang records ng isang patient
-router.get("/patient/:patientId", medicalRecordController.getRecordsByPatient);
+// UPDATE MEDICAL RECORD
+router.put(
+    "/update/:id",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.updateRecord
+);
 
-// Magdagdag ng medical record
-router.post("/add", medicalRecordController.addRecord);
+// GET ALL MEDICAL RECORDS
+router.get(
+    "/all",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.getAllRecords
+);
 
-// I-update ang medical record
-router.put("/update/:id", medicalRecordController.updateRecord);
+// GET MEDICAL RECORDS BY PATIENT ID
+router.get(
+    "/patient/:patientId",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.getRecordsByPatient
+);
 
-
+// SEARCH PATIENTS
+router.get(
+    "/search",
+    requireAuth,
+    requireRole("nurse"),
+    medicalRecordController.searchPatients
+);
 
 export default router;
