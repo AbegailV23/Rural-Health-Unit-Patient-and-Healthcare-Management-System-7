@@ -1,53 +1,35 @@
+DoctorAppointmentPage.jsx
 import { useState, useEffect } from "react";
 import DoctorAppointmentHeader from "../components/DoctorAppointmentHeader";
 import DoctorAppointmentList from "../components/DoctorAppointmentList";
 import "../DoctorAppointment.css";
 
 // WBS 1.1.1 – Retrieve Appointment Records
-// Use localhost so the SameSite=Lax login cookie is sent with the request.
-const API_URL = "http://localhost:3000/appointment";
-
-// Reads only the protected doctor endpoint. Network, HTML and JSON errors are
-// reported to the caller so the page never turns an API failure into an empty list.
+// Calls the protected doctor API. localhost is used so the SameSite=Lax cookie is sent.
+// This helper only returns records; React state is updated in the effect callbacks.
 const loadAppointments = async (selectedDate) => {
-
-    const query = selectedDate
-        ? `?date=${encodeURIComponent(selectedDate)}`
-        : "";
 
     let response;
 
     try {
-        response = await fetch(`${API_URL}/doctor${query}`, {
-            credentials: "include",
-            headers: { Accept: "application/json" }
-        });
+        // credentials: "include" sends the login cookie with the request.
+        response = await fetch(
+            `http://localhost:3000/appointment/doctor?date=${selectedDate}`,
+            { credentials: "include" }
+        );
     } catch {
         throw new Error("Unable to connect to the appointment API.");
     }
 
-    // Check the response before parsing: an HTML error page is not valid JSON.
-    const contentType = response.headers.get("content-type") || "";
+    const result = await response.json().catch(() => ({}));
 
-    if (!contentType.toLowerCase().includes("application/json")) {
-        throw new Error(
-            `Appointment API returned an unexpected response (${response.status}).`
-        );
-    }
-
-    let result;
-
-    try {
-        result = await response.json();
-    } catch {
-        throw new Error("Appointment API returned invalid JSON.");
-    }
-
+    // Show a clear error instead of "No appointment records found"
+    // when authentication fails or the API has a problem.
     if (!response.ok) {
         throw new Error(
             result.message ||
             result.error ||
-            `Unable to retrieve appointment records (${response.status}).`
+            "Unable to retrieve appointment records."
         );
     }
 
@@ -58,34 +40,24 @@ const loadAppointments = async (selectedDate) => {
     return result;
 };
 
+// WBS 1.1.2 – Display Appointments
+// The records retrieved above are rendered by DoctorAppointmentList.jsx.
 function DoctorAppointmentPage() {
 
     const [data, setData] = useState([]);
     const [date, setDate] = useState("");
     const [error, setError] = useState("");
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        let active = true;
-
         loadAppointments(date)
             .then((rows) => {
-                if (!active) return;
                 setError("");
                 setData(rows);
-                setLoading(false);
             })
             .catch((requestError) => {
-                if (!active) return;
-                console.error(requestError);
+                console.log(requestError);
                 setError(requestError.message);
-                setData([]);
-                setLoading(false);
             });
-
-        return () => {
-            active = false;
-        };
     }, [date]);
 
     return (
@@ -95,22 +67,19 @@ function DoctorAppointmentPage() {
 
             <div className="appointment-date-filter">
 
-                <label htmlFor="appointment-date">Select Appointment Date:</label>
+                <label>Select Appointment Date:</label>
 
                 <input
-                    id="appointment-date"
                     type="date"
                     value={date}
                     onChange={(e) => {
                         setError("");
-                        setLoading(true);
                         setDate(e.target.value);
                     }}
                 />
 
-                <button type="button" onClick={() => {
+                <button onClick={() => {
                     setError("");
-                    setLoading(true);
                     setDate("");
                 }}>
                     Show All
@@ -118,13 +87,9 @@ function DoctorAppointmentPage() {
 
             </div>
 
-            {loading ? (
+            {error ? (
 
-                <div className="appointment-loading">Loading appointments...</div>
-
-            ) : error ? (
-
-                <div className="appointment-error" role="alert">
+                <div className="appointment-error">
                     {error}
                 </div>
 
