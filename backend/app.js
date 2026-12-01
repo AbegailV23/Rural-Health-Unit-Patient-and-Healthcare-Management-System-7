@@ -10,6 +10,7 @@ import patientRoutes from "./routes/patientRoutes.js";
 import prescriptionRoutes from "./routes/prescriptionRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 
+
 const app = express();
 
 // Allow only the local React dev server to send the login cookie.
