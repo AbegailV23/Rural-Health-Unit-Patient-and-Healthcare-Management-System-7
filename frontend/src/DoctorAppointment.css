@@ -1,5 +1,5 @@
-
 /* DOCTOR APPOINTMENT - BLUE & WHITE THEME */
+/* WBS 1.1.2 – Display Appointments */
 
 .doctor-appointment-page {
     min-height: 100vh;
@@ -44,201 +44,303 @@
     box-shadow: 0 8px 25px rgba(30, 65, 115, 0.05);
 }
 
+.appointment-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.appointment-list-kicker {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #1765df;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
 .doctor-appointment-list h2 {
-    margin-bottom: 22px;
     color: #172b49;
     font: 800 21px Manrope, sans-serif;
 }
 
+.appointment-list-header p {
+    margin-top: 7px;
+    color: #647792;
+    font-size: 13px;
+}
+
+.appointment-list-badge {
+    padding: 8px 13px;
+    color: #1765df;
+    background: #eaf3ff;
+    border: 1px solid #cfe0ff;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
 /* APPOINTMENT RECORDS */
 
-.appointment-table-container > div {
-    padding: 23px;
-    margin-bottom: 15px;
-    background: #f8fbff;
+.appointment-table-container {
+    overflow: hidden;
     border: 1px solid #e5edf6;
-    border-radius: 15px;
+    border-radius: 14px;
+}
+
+.appointment-heading,
+.appointment-item {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 1fr 0.8fr;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 20px;
+}
+
+.appointment-heading {
+    color: white;
+    background: #1765df;
+}
+
+.appointment-heading span {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.appointment-item {
+    background: #f8fbff;
+    border-top: 1px solid #e5edf6;
     transition: 0.25s ease;
 }
 
-.appointment-table-container > div:hover {
-    border-color: #c5d9f7;
-    box-shadow: 0 8px 20px rgba(23, 101, 223, 0.09);
-    transform: translateY(-3px);
+.appointment-item:hover {
+    background: #f1f7ff;
 }
 
-.doctor-appointment-list p {
-    margin-bottom: 11px;
-    color: #647792;
+.appointment-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.appointment-cell strong {
+    color: #172b49;
     font-size: 13px;
-    line-height: 1.7;
+    font-weight: 800;
+}
+
+.appointment-cell small {
+    color: #8795a8;
+    font-size: 11px;
+}
+
+.patient-cell {
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+}
+
+.patient-avatar {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    color: white;
+    background: linear-gradient(135deg, #1765df, #3889ed);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.status-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 11px;
+    color: #1765df;
+    background: #eaf3ff;
+    border: 1px solid #cfe0ff;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-badge.scheduled {
+    color: #176b57;
+    background: #e8f7f2;
+    border-color: #bfe6d8;
 }
 
 /* EMPTY RECORDS */
 
-.doctor-appointment-list > p {
-    padding: 30px;
+.appointment-empty {
+    padding: 35px;
     color: #8795a8;
     text-align: center;
     background: #f8fbff;
     border: 1px dashed #d7e3f1;
     border-radius: 12px;
+    font-size: 13px;
 }
 
-/* RESPONSIVE */
+/* API ERROR */
 
-@media (max-width: 600px) {
-    .doctor-appointment-page {
-        padding: 18px 14px;
-    }
-
-    .doctor-appointment-header {
-        padding: 27px 23px;
-    }
-
-    .doctor-appointment-header h1 {
-        font-size: 24px;
-    }
-
-    .doctor-appointment-list {
-        padding: 20px;
-    }
+.appointment-error {
+    margin-top: 18px;
+    padding: 12px 14px;
+    color: #b42318;
+    background: #ffe9e8;
+    border: 1px solid #ffd5d1;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
 }
-
-/* RESPONSIVE */
-@media (max-width: 600px) {
-    .doctor-appointment-page {
-        padding: 18px 14px;
-    }
-
-    .doctor-appointment-header {
-        padding: 27px 23px;
-    }
-
-    .doctor-appointment-header h1 {
-        font-size: 24px;
-    }
-
-    .doctor-appointment-list {
-        padding: 20px;
-    }
-}
-
 
 /* APPOINTMENT DATE FILTER */
 
 .appointment-date-filter {
-    padding: 22px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 20px 24px;
     margin-bottom: 25px;
     background: white;
     border: 1px solid #e2eaf4;
     border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(30, 65, 115, 0.04);
 }
 
 .appointment-date-filter label {
-    margin-right: 15px;
+    margin-right: 14px;
     color: #172b49;
-    font-weight: bold;
+    font-size: 13px;
+    font-weight: 800;
 }
 
 .appointment-date-filter input {
-    padding: 10px 15px;
+    padding: 10px 14px;
+    color: #172b49;
+    background: #f8fbff;
     border: 1px solid #c5d9f7;
     border-radius: 8px;
+    outline: none;
+}
+
+.appointment-date-filter input:focus {
+    border-color: #1765df;
+    box-shadow: 0 0 0 3px rgba(23, 101, 223, 0.10);
 }
 
 .appointment-date-filter button {
-    padding: 10px 15px;
+    padding: 10px 16px;
     margin-left: 10px;
     color: white;
     background: #1765df;
     border: none;
     border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
+    transition: 0.2s ease;
 }
 
 .appointment-date-filter button:hover {
     background: #1049a5;
 }
 
-/* API STATUS MESSAGES */
+/* RESPONSIVE */
 
-.appointment-error,
-.appointment-loading {
-    padding: 28px;
-    margin-bottom: 15px;
-    font-size: 13px;
-    text-align: center;
-    border-radius: 15px;
-}
+@media (max-width: 900px) {
+    .appointment-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-.appointment-error {
-    color: #b42318;
-    background: #fff4f3;
-    border: 1px solid #ffd5d1;
-    font-weight: 700;
-}
-
-.appointment-loading {
-    color: #54719a;
-    background: #f8fbff;
-    border: 1px dashed #d7e3f1;
-}
-
-/* APPOINTMENT HEADING */
-
-.appointment-heading {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 15px;
-    background-color: #1765df;
-    border-radius: 10px;
-}
-
-.appointment-heading p {
-    color: white;
-    font-weight: bold;
-}
-
-/* APPOINTMENT ITEM */
-
-.appointment-item {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 20px 15px;
-    margin-top: 10px;
-    background-color: #f8fbff;
-    border: 1px solid #e5edf6;
-    border-radius: 12px;
-}
-
-.appointment-item p {
-    color: #647792;
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
     .appointment-heading,
     .appointment-item {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .doctor-appointment-page {
+        padding: 18px 14px;
+    }
+
+    .doctor-appointment-header {
+        padding: 27px 23px;
+    }
+
+    .doctor-appointment-header h1 {
+        font-size: 24px;
+    }
+
+    .doctor-appointment-list {
+        padding: 20px;
     }
 
     .appointment-date-filter {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
         padding: 18px;
     }
 
     .appointment-date-filter label {
-        margin-right: 0;
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    .appointment-date-filter input,
+    .appointment-date-filter button {
+        width: 100%;
+        margin: 0;
     }
 
     .appointment-date-filter button {
-        margin-left: 0;
+        margin-top: 10px;
+    }
+
+    .appointment-heading {
+        display: none;
+    }
+
+    .appointment-item {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .patient-cell {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .appointment-cell::before {
+        color: #1765df;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .appointment-cell:nth-child(1)::before {
+        content: "Patient Name";
+    }
+
+    .appointment-cell:nth-child(2)::before {
+        content: "Appointment Date";
+    }
+
+    .appointment-cell:nth-child(3)::before {
+        content: "Appointment Time";
+    }
+
+    .appointment-cell:nth-child(4)::before {
+        content: "Status";
     }
 }
 
@@ -398,5 +500,3 @@
         padding: 18px;
     }
 }
-
-
