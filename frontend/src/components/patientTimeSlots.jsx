@@ -1,40 +1,105 @@
-import { useState } from "react";
-
 const PatientTimeSlots = ({
+    slots,
+    lastUpdated,
+    onRefresh,
     selectedTime,
     setSelectedTime,
+    setSelectedStartTime,
     selectedDate,
     selectedService,
+    selectedDoctor,
+    selectedScheduleId,
+    setSelectedScheduleId,
     onContinue
-    }) => {
+}) => {
 
-    const morningSlots = [
-        "9:00 AM",
-        "9:30 AM",
-        "10:00 AM",
-        "10:30 AM",
-        "11:00 AM",
-        "11:30 AM"
-    ];
+    // Match service with database service ID
+    const serviceIds = {
+        "General Consultation": 1,
+        "Dental Services": 2,
+        "Maternal Care": 3,
+        "Immunization": 4
+    };
 
-    const afternoonSlots = [
-        "1:00 PM",
-        "1:30 PM",
-        "2:00 PM",
-        "2:30 PM",
-        "3:00 PM",
-        "3:30 PM",
-        "4:00 PM",
-        "4:30 PM"
-    ];
+    const selectedServiceId = serviceIds[selectedService];
 
-    const [bookedSlots, setBookedSlots] = useState(["1:00 PM"]);
-    const [lastUpdated, setLastUpdated] = useState("Just now");
+    // Filter slots based on selected date, doctor, and service
+    const filteredSlots = slots.filter((slot) =>
+        String(slot.available_date).slice(0, 10) === selectedDate &&
+        slot.doctor_name === selectedDoctor &&
+        Number(slot.service_id) === selectedServiceId
+    );
 
-    const allSlots = [...morningSlots, ...afternoonSlots];
-    const openCount = allSlots.length - bookedSlots.length;
+    // Count available slots
+    const openCount = filteredSlots.filter(
+        (slot) => slot.status === "Available"
+    ).length;
 
-    const dateParts = selectedDate ? selectedDate.split("-") : [];
+    // Count occupied slots
+    const bookedSlots = filteredSlots.filter(
+        (slot) => slot.status === "Occupied"
+    );
+
+    // Convert backend time into readable format
+    const formatTime = (time) => {
+        const parts = time.split(":");
+
+        const hour = Number(parts[0]);
+        const minutes = parts[1];
+
+        const period = hour >= 12 ? "PM" : "AM";
+        const displayHour = hour % 12 || 12;
+
+        return displayHour + ":" + minutes + " " + period;
+    };
+
+    // Check that the selected slot is still available
+    const hasValidSelection = filteredSlots.some(
+        (slot) =>
+            Number(slot.doctor_availability_id) === Number(selectedScheduleId) &&
+            formatTime(slot.start_time) === selectedTime &&
+            slot.status === "Available"
+    );
+
+    // Display appointment slots
+    const displaySlots = () => {
+        return filteredSlots.map((slot) => {
+
+            const isBooked = slot.status === "Occupied";
+            const time = formatTime(slot.start_time);
+
+            return (
+                <button
+                    key={slot.doctor_availability_id + "-" + slot.start_time}
+                    disabled={isBooked}
+                    className={
+                        isBooked
+                            ? "time-slot booked"
+                            : selectedTime === time &&
+                              Number(selectedScheduleId) ===
+                                Number(slot.doctor_availability_id)
+                            ? "time-slot selected"
+                            : "time-slot"
+                    }
+                    onClick={() => {
+                        setSelectedTime(time);
+                        setSelectedStartTime(slot.start_time);
+                        setSelectedScheduleId(slot.doctor_availability_id);
+                    }}
+                >
+                    <strong>{time}</strong>
+
+                    <span>
+                        {isBooked ? "Occupied" : "Available"}
+                    </span>
+                </button>
+            );
+        });
+    };
+
+    const dateParts = selectedDate
+        ? selectedDate.split("-")
+        : [];
 
     const displayDate = selectedDate
         ? new Date(
@@ -48,80 +113,72 @@ const PatientTimeSlots = ({
         })
         : "Select an appointment date";
 
-    const refreshSlots = () => {
-        setLastUpdated("Just now");
-    };
-
-    const displaySlots = (slots) => {
-        return slots.map((time, index) => (
-            <button
-                key={index}
-                disabled={!selectedDate || bookedSlots.includes(time)}
-                className={
-                    bookedSlots.includes(time)
-                        ? "time-slot booked"
-                        : selectedTime === time
-                        ? "time-slot selected"
-                        : "time-slot"
-                }
-                onClick={() => setSelectedTime(time)}
-            >
-                <strong>{time}</strong>
-                <span>
-                    {bookedSlots.includes(time) ? "Booked" : "Open"}
-                </span>
-            </button>
-        ));
-    };
-
     return (
         <section className="time-slots-card">
 
             <div className="time-slots-content">
 
                 <div className="availability-header">
+
                     <div>
-                        <p className="available-label">Available times</p>
+                        <p className="available-label">
+                            Available times
+                        </p>
+
                         <h2>{displayDate}</h2>
                     </div>
 
                     <button
                         className="refresh-button"
-                        onClick={refreshSlots}
+                        onClick={onRefresh}
                     >
                         ↻ Refresh
                     </button>
+
                 </div>
 
                 <p className="time-subtitle">
-                    {selectedService} · Dr. Elena Reyes
+                    {selectedService} · {selectedDoctor || "Select a doctor"}
                 </p>
 
                 <div className="slot-summary">
-                    <span><strong>{openCount}</strong> open</span>
-                    <span><strong>{bookedSlots.length}</strong> booked</span>
-                    <span>30-minute visits</span>
+
+                    <span>
+                        <strong>{openCount}</strong> open
+                    </span>
+
+                    <span>
+                        <strong>{bookedSlots.length}</strong> booked
+                    </span>
+
+                    <span>
+                        1-hour visits
+                    </span>
+
                 </div>
 
                 <p className="last-updated">
-                    Last updated: {lastUpdated}
+                    Last updated: {lastUpdated} · refreshes every 10 seconds
                 </p>
 
-                <h4>Morning</h4>
+                <h4>Appointment Slots</h4>
 
                 <div className="time-grid">
-                    {displaySlots(morningSlots)}
-                </div>
 
-                <h4>Afternoon</h4>
+                    {displaySlots()}
 
-                <div className="time-grid">
-                    {displaySlots(afternoonSlots)}
+                    {filteredSlots.length === 0 && (
+                        <p>
+                            No available slots for the selected date,
+                            doctor, and service.
+                        </p>
+                    )}
+
                 </div>
 
                 <div className="time-legend">
                     <span>□ Open</span>
-                    <span>▧ Booked (not selectable)</span>
+                    <span>▧ Occupied (not selectable)</span>
                     <span>🟦 Your selection</span>
                 </div>
 
@@ -130,6 +187,7 @@ const PatientTimeSlots = ({
             <div className="time-slots-footer">
 
                 <div>
+
                     <strong>
                         {selectedTime
                             ? selectedTime
@@ -141,11 +199,17 @@ const PatientTimeSlots = ({
                             ? "Your selected appointment time."
                             : "Choose an open slot to continue."}
                     </p>
+
                 </div>
 
                 <button
-                  disabled={!selectedTime || !selectedDate}
-                  onClick={onContinue}
+                    disabled={
+                        !selectedTime ||
+                        !selectedDate ||
+                        !selectedScheduleId ||
+                        !hasValidSelection
+                    }
+                    onClick={onContinue}
                 >
                     Continue
                 </button>

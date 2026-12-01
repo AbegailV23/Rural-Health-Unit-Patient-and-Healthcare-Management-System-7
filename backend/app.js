@@ -6,10 +6,9 @@ import appointmentRoutes from "./routes/appointmentRoutes.js";
 import doctorAvailabilityRoutes from "./routes/doctorAvailabilityRoutes.js";
 import medicalRecordRoutes from "./routes/medicalRecordRoutes.js";
 import followUpAppointmentRoutes from "./routes/followUpAppointmentRoutes.js";
-import patientRoutes from "./routes/patientRoutes.js";
+import patientRoutes from './routes/patientRoutes.js';
 import prescriptionRoutes from "./routes/prescriptionRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
-
 
 const app = express();
 
@@ -30,11 +29,8 @@ app.use(express.json());
 // Login and Security Requirements - authentication API.
 app.use("/api/auth", authRoutes);
 
-// WBS 1.1.1 – Retrieve Appointment Records
-app.use("/appointment", appointmentRoutes);
-
-// Existing feature routes – preserved for the other WBS modules.
 app.use("/medicine", medicineRoutes);
+app.use("/appointment", appointmentRoutes);
 app.use("/availability", doctorAvailabilityRoutes);
 app.use("/medical-records", medicalRecordRoutes);
 app.use("/follow-up-appointments", followUpAppointmentRoutes);

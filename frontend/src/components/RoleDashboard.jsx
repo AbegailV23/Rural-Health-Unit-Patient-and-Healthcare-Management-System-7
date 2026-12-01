@@ -13,6 +13,7 @@ import FollowUpAppointmentPage from "../pages/FollowUpAppointmentPage.jsx";
 import PatientAvailabilityPage from "../pages/patientAvailabilityPage.jsx";
 import DoctorPrescriptionPage from "../pages/DoctorPrescriptionPage.jsx";
 import NurseSidebar from "./NurseSidebar.jsx";
+import PatientSidebar from "./PatientSidebar.jsx";
 
 // Doctor Dashboard Sidebar Navigation
 // Doctor modules are listed here so only the selected module is shown.
@@ -47,6 +48,15 @@ const nursePages = [
     }
 ];
 
+// Patient Sidebar Navigation
+// These are the existing patient pages shown by the dedicated sidebar.
+const patientPages = [
+    {
+        key: "appointment",
+        Component: PatientAvailabilityPage
+    }
+];
+
 const pagesByRole = {
     nurse: [
         NurseMedicalRecordsPage,
@@ -73,6 +83,10 @@ function RoleDashboard({ user, onLogout, logoutError }) {
     // Nurse Sidebar Navigation
     // Medical records are shown first after nurse login.
     const [activeNursePage, setActiveNursePage] = useState("medical-records");
+
+    // Patient Sidebar Navigation
+    // Appointment booking is shown first after patient login.
+    const [activePatientPage, setActivePatientPage] = useState("appointment");
 
     if (!pages) {
         return (
@@ -170,6 +184,30 @@ function RoleDashboard({ user, onLogout, logoutError }) {
         );
     }
 
+    // Patient Sidebar Navigation
+    // Show only the selected patient module beside the sidebar.
+    if (role === "patient") {
+        const activePage =
+            patientPages.find((item) => item.key === activePatientPage) ||
+            patientPages[0];
+        const ActivePage = activePage.Component;
+
+        return (
+            <div className="role-dashboard patient-dashboard">
+                <PatientSidebar
+                    activeKey={activePatientPage}
+                    onSelect={setActivePatientPage}
+                    onLogout={onLogout}
+                    logoutError={logoutError}
+                />
+
+                <main className="dashboard-content patient-dashboard-content">
+                    <ActivePage />
+                </main>
+            </div>
+        );
+    }
+
     return (
         <div className="role-dashboard">
             <header className="dashboard-topbar">
@@ -187,3 +225,4 @@ function RoleDashboard({ user, onLogout, logoutError }) {
 }
 
 export default RoleDashboard;
+
