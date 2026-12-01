@@ -1,3 +1,4 @@
+
 .doctor-prescription-page {
     padding: 30px;
     background-color: #f0f6ff;
@@ -52,165 +53,558 @@
 }
 
 .prescription-search button,
-.print-button {
-    padding: 10px 18px;
-    background-color: #2563eb;
+.receipt-generate-controls button {
+    padding: 10px 16px;
     color: white;
+    background: #2563eb;
     border: none;
     border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 .prescription-search button:hover,
-.print-button:hover {
-    background-color: #1d4ed8;
+.receipt-generate-controls button:hover:not(:disabled) {
+    background: #1d4ed8;
 }
 
 .receipt-message {
-    color: #dc2626;
-    margin: 15px 0;
+    padding: 12px 14px;
+    color: #b42318;
+    background: #ffe9e8;
+    border: 1px solid #ffd5d1;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-/* RECEIPT DESIGN */
 .receipt-details {
+    max-width: 920px;
+    margin: 0 auto;
     background: white;
-    width: 360px;
-    max-width: 100%;
-    margin: 30px auto;
-    padding: 25px 22px;
-    color: #222;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
-    border: 1px solid #ddd;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 12px 30px rgba(30, 65, 115, 0.08);
 }
 
-.receipt-details h2 {
-    color: #222;
-    text-align: center;
-    font-size: 19px;
-    margin: 0 0 5px;
-    text-transform: uppercase;
-}
-
+.receipt-details h2,
 .receipt-details h3 {
-    color: #222;
-    text-align: center;
-    font-size: 14px;
-    margin: 8px 0 15px;
-}
-
-.receipt-details p {
-    color: #333;
-    margin: 9px 0;
-    line-height: 1.4;
-}
-
-.receipt-details hr {
-    border: none;
-    border-top: 1px dashed #555;
-    margin: 16px 0;
-}
-
-.receipt-details > h3:first-of-type {
-    margin-top: 5px;
-}
-
-.receipt-details .receipt-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 12px;
-}
-
-.receipt-table th,
-.receipt-table td {
-    border: none;
-    border-bottom: 1px dashed #999;
-    padding: 9px 4px;
-    text-align: left;
-    color: #222;
-}
-
-.receipt-table th {
-    background: none;
-    color: #222;
-    border-top: 1px dashed #555;
-    border-bottom: 1px dashed #555;
-}
-
-.receipt-table td {
-    background: none;
+    color: #1e40af;
 }
 
 .print-button {
-    margin-top: 15px;
+    padding: 10px 16px;
+    margin-top: 20px;
+    color: white;
+    background: #2563eb;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-/* MOBILE */
+/* WBS 1.3.1 – Generate Digital Medicine Receipt */
+
+.receipt-generate-panel {
+    padding: 28px;
+    margin-bottom: 35px;
+    background: white;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(30, 65, 115, 0.05);
+}
+
+.receipt-generate-panel h2 {
+    margin: 0 0 8px;
+    color: #172b49;
+    font: 800 21px Manrope, sans-serif;
+}
+
+.receipt-generate-intro {
+    margin: 0 0 22px;
+    color: #647792;
+    font-size: 13px;
+}
+
+.receipt-generate-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.receipt-generate-controls label {
+    color: #172b49;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.receipt-generate-controls select {
+    min-width: 280px;
+    padding: 11px 13px;
+    color: #172b49;
+    background: #f8fbff;
+    border: 1px solid #c5d9f7;
+    border-radius: 8px;
+    outline: none;
+}
+
+.receipt-generate-controls select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.receipt-generate-controls button {
+    font-size: 13px;
+}
+
+.receipt-generate-controls button:disabled {
+    color: #8193ab;
+    background: #e8eef7;
+    cursor: not-allowed;
+}
+
+.receipt-generate-controls button.secondary-button {
+    color: #2563eb;
+    background: #eaf3ff;
+    border: 1px solid #cfe0ff;
+}
+
+.receipt-generate-controls button.secondary-button:hover:not(:disabled) {
+    color: #1d4ed8;
+    background: #dceaff;
+}
+
+.receipt-generate-message {
+    max-width: 100%;
+    padding: 12px 14px;
+    margin: 18px 0 0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.receipt-generate-message.success {
+    color: #176b57;
+    background: #e8f7f2;
+    border: 1px solid #bfe6d8;
+}
+
+.receipt-generate-message.error {
+    color: #b42318;
+    background: #ffe9e8;
+    border: 1px solid #ffd5d1;
+}
+
+.receipt-number {
+    margin: 15px 0 0;
+    color: #1e40af;
+    font-size: 14px;
+}
+
+.receipt-preview {
+    padding: 22px;
+    margin-top: 22px;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.receipt-preview h3 {
+    margin: 0 0 14px;
+    color: #172b49;
+    font: 800 16px Manrope, sans-serif;
+}
+
+.receipt-preview h3:not(:first-child) {
+    margin-top: 24px;
+}
+
+.receipt-preview p {
+    margin: 7px 0;
+    color: #647792;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.receipt-preview-items {
+    display: grid;
+    gap: 10px;
+}
+
+.receipt-preview-item {
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid #dbeafe;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+}
+
+.receipt-preview-item p {
+    margin: 5px 0;
+    color: #647792;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.receipt-preview-item strong {
+    color: #172b49;
+}
+
+/* WBS 1.3.2 – Display Digital Medicine Receipt */
+
+.saved-receipt-paper {
+    padding: 34px;
+    background: white;
+    border: 2px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.saved-receipt-masthead {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 3px solid #1e40af;
+}
+
+.saved-receipt-emblem {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: #1e40af;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.saved-receipt-title h2 {
+    margin: 0 0 6px;
+    color: #172b49;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.saved-receipt-title h3 {
+    margin: 0 0 4px;
+    color: #2563eb;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.saved-receipt-title p {
+    margin: 0;
+    color: #647792;
+    font-size: 12px;
+}
+
+.saved-receipt-reference {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.saved-receipt-reference-item {
+    padding: 16px 18px;
+    background: #f8fbff;
+    border: 1px solid #cfe0ff;
+    border-radius: 10px;
+}
+
+.saved-receipt-reference-value {
+    margin: 5px 0 0;
+    color: #172b49;
+    font-size: 18px;
+    font-weight: 800;
+    word-break: break-word;
+}
+
+.saved-receipt-section {
+    margin-top: 24px;
+}
+
+.saved-receipt-section h4 {
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    color: #1e40af;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid #dbeafe;
+}
+
+.saved-receipt-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 22px;
+}
+
+.saved-receipt-field {
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #e4eefc;
+    border-radius: 8px;
+}
+
+.saved-receipt-label {
+    margin: 0;
+    color: #6b7f99;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.saved-receipt-value {
+    margin: 5px 0 0;
+    color: #172b49;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.receipt-saved-items {
+    display: grid;
+    gap: 12px;
+}
+
+.receipt-saved-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+}
+
+.saved-receipt-item-number {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background: #2563eb;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.saved-receipt-item-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.saved-receipt-item-meta {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.6fr) minmax(160px, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.saved-receipt-footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid #dbeafe;
+    text-align: center;
+}
+
+.saved-receipt-footer p {
+    margin: 4px 0;
+    color: #647792;
+    font-size: 12px;
+}
+
+.saved-receipt-footer p:last-child {
+    color: #1e40af;
+    font-weight: 800;
+}
+
+.saved-receipt-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.receipt-print-button {
+    font-weight: 800;
+}
+
 @media (max-width: 600px) {
+    .doctor-prescription-page {
+        padding: 18px 14px;
+    }
+
     .prescription-header {
-        padding: 25px;
+        padding: 27px 23px;
     }
 
     .prescription-header h1 {
         font-size: 25px;
     }
 
-    .receipt-details {
-        padding: 20px 15px;
-    }
-}
-
-/* PRINT RECEIPT */
-@media print {
-
-    @page {
-        size: 80mm auto;
-        margin: 5mm;
+    .receipt-generate-panel {
+        padding: 20px;
     }
 
-    body {
-        background: white;
+    .receipt-generate-controls select {
+        width: 100%;
+        min-width: 0;
     }
 
-    body * {
-        visibility: hidden;
+    .receipt-generate-controls button {
+        width: 100%;
     }
 
-    .receipt-details,
-    .receipt-details * {
-        visibility: visible;
+    .receipt-preview {
+        padding: 17px;
+    }
+
+    .receipt-preview-item {
+        padding: 12px;
     }
 
     .receipt-details {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 70mm;
-        max-width: 70mm;
-        margin: 0;
-        padding: 0;
-        border: none;
-        box-shadow: none;
-        font-size: 11px;
+        padding: 12px;
     }
 
-    .receipt-details h2 {
-        font-size: 16px;
+    .saved-receipt-paper {
+        padding: 20px;
     }
 
-    .receipt-details h3 {
+    .saved-receipt-masthead {
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .saved-receipt-emblem {
+        width: 52px;
+        height: 52px;
         font-size: 12px;
     }
 
-    .receipt-table th,
-    .receipt-table td {
-        font-size: 10px;
-        padding: 6px 2px;
+    .saved-receipt-title h2 {
+        font-size: 18px;
     }
 
-    .print-button {
-        display: none;
+    .saved-receipt-title h3 {
+        font-size: 14px;
+    }
+
+    .saved-receipt-reference,
+    .saved-receipt-fields,
+    .saved-receipt-item-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-saved-item {
+        padding: 12px;
+    }
+
+    .saved-receipt-actions {
+        justify-content: stretch;
+    }
+
+    .saved-receipt-actions .receipt-print-button {
+        width: 100%;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 14mm;
+    }
+
+    html,
+    body,
+    .role-dashboard,
+    .doctor-dashboard-body,
+    .dashboard-content,
+    .doctor-prescription-page {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .doctor-dashboard-body {
+        display: block !important;
+    }
+
+    .dashboard-topbar,
+    .doctor-sidebar,
+    .dashboard-content > *:not(.doctor-prescription-page),
+    .doctor-prescription-page > *:not(.saved-receipt-print-area),
+    .saved-receipt-actions,
+    .receipt-print-button {
+        display: none !important;
+    }
+
+    .receipt-details.saved-receipt-print-area {
+        width: 100%;
+        max-width: none;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .saved-receipt-paper {
+        padding: 0 !important;
+        background: #ffffff !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .saved-receipt-masthead {
+        padding-bottom: 12px;
+        border-bottom: 2px solid #1e40af !important;
+    }
+
+    .saved-receipt-emblem {
+        color: #1e40af !important;
+        background: #ffffff !important;
+        border: 2px solid #1e40af !important;
+    }
+
+    .saved-receipt-title h2,
+    .saved-receipt-title h3,
+    .saved-receipt-value,
+    .saved-receipt-reference-value {
+        color: #172b49 !important;
+    }
+
+    .saved-receipt-reference-item,
+    .saved-receipt-field,
+    .receipt-saved-item {
+        background: #ffffff !important;
+    }
+
+    .saved-receipt-reference-item,
+    .saved-receipt-field,
+    .receipt-saved-item,
+    .saved-receipt-section,
+    .saved-receipt-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .saved-receipt-section {
+        margin-top: 18px;
+    }
+
+    .saved-receipt-footer {
+        margin-top: 20px;
     }
 }
