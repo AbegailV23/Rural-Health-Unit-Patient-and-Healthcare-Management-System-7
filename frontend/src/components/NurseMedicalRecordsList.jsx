@@ -68,7 +68,7 @@ function NurseMedicalRecordsList({ records, handleEdit }) {
                         {/* Edit Button */}
                         <button
                             className="medical-edit-btn"
-                            onClick={() => handleEdit(record)}
+                            onClick={() => window.location.reload()}
                         >
                             Edit Record
                         </button>
