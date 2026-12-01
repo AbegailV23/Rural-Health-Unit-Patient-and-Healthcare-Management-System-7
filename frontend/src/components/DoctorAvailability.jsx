@@ -1,10 +1,12 @@
-
 import { useEffect, useState } from "react";
 import "../DoctorAppointment.css";
 
 // WBS 1.2.1 – Manage Doctor Availability
+// All calls go to the protected doctor API. The cookie is sent with each request.
 const DOCTOR_AVAILABILITY_API_URL = "http://localhost:3000/availability/doctor";
 
+// WBS 1.2.1 – Manage Doctor Availability
+// Builds today's date locally as YYYY-MM-DD for the date input.
 const getTodayString = () => {
     const today = new Date();
 
@@ -13,7 +15,8 @@ const getTodayString = () => {
         String(today.getDate()).padStart(2, "0");
 };
 
-// WBS 1.2.1 – API REQUEST
+// WBS 1.2.1 – Manage Doctor Availability
+// One simple helper reads the JSON and shows a clear error message.
 const doctorAvailabilityRequest = async (path, options = {}) => {
     let response;
 
@@ -38,17 +41,20 @@ const doctorAvailabilityRequest = async (path, options = {}) => {
     return data;
 };
 
-// WBS 1.2.1 – LOAD DOCTOR SCHEDULES
+// WBS 1.2.1 – Manage Doctor Availability
+// Load the logged-in doctor's own schedules.
 const loadDoctorAvailability = async () => {
     return await doctorAvailabilityRequest("");
 };
 
-// WBS 1.2.1 – LOAD HEALTH SERVICES
+// WBS 1.2.1 – Manage Doctor Availability
+// Load the services used by the add/edit form.
 const loadDoctorServices = async () => {
     return await doctorAvailabilityRequest("/health-services");
 };
 
-// WBS 1.2.1 – EMPTY FORM
+// WBS 1.2.1 – Manage Doctor Availability
+// Empty form values are kept in one place so Cancel can reuse them.
 const emptyForm = {
     service_id: "",
     available_date: "",
@@ -57,7 +63,18 @@ const emptyForm = {
     status: "Available"
 };
 
+// WBS 1.2.2 – Display Available Schedules
+// Keep only open slots for the read-only available schedules section.
+const getAvailableSchedules = (schedules) => {
+    if (!Array.isArray(schedules)) {
+        return [];
+    }
+
+    return schedules.filter((item) => item.status === "Available");
+};
+
 const DoctorAvailability = () => {
+
     const [availability, setAvailability] = useState([]);
     const [healthServices, setHealthServices] = useState([]);
 
@@ -67,39 +84,34 @@ const DoctorAvailability = () => {
     const [notice, setNotice] = useState("");
     const [noticeType, setNoticeType] = useState("");
 
-    // WBS 1.2.1 – LOAD DATABASE RECORDS
+    // WBS 1.2.2 – Display Available Schedules
+    // This list is refreshed from the same WBS 1.2.1 API after every change.
+    const availableSchedules = getAvailableSchedules(availability);
+
+    // WBS 1.2.1 – Manage Doctor Availability
+    // Load schedules and services when the page opens.
     useEffect(() => {
-        const loadData = async () => {
-            try {
-                const [schedules, services] = await Promise.all([
-                    loadDoctorAvailability(),
-                    loadDoctorServices()
-                ]);
-
-                console.log("Doctor schedules:", schedules);
-                console.log("Health services:", services);
-
-                setAvailability(
-                    Array.isArray(schedules) ? schedules : []
-                );
-
-                setHealthServices(
-                    Array.isArray(services) ? services : []
-                );
-
-                setNotice("");
-                setNoticeType("");
-            } catch (error) {
-                console.error("Doctor Availability Loading Error:", error);
+        loadDoctorAvailability()
+            .then((rows) => {
+                setAvailability(Array.isArray(rows) ? rows : []);
+            })
+            .catch((error) => {
                 setNotice(error.message);
                 setNoticeType("error");
-            }
-        };
+            });
 
-        loadData();
+        loadDoctorServices()
+            .then((rows) => {
+                setHealthServices(Array.isArray(rows) ? rows : []);
+            })
+            .catch((error) => {
+                setNotice(error.message);
+                setNoticeType("error");
+            });
     }, []);
 
-    // WBS 1.2.1 – REFRESH SCHEDULES
+    // WBS 1.2.1 – Manage Doctor Availability
+    // Refresh the list after a save, edit, or status change.
     const refreshAvailability = async () => {
         const rows = await loadDoctorAvailability();
 
@@ -113,7 +125,8 @@ const DoctorAvailability = () => {
         });
     };
 
-    // WBS 1.2.1 – ADD OR UPDATE SCHEDULE
+    // WBS 1.2.1 – Manage Doctor Availability
+    // Add a new schedule or update the schedule being edited.
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -136,9 +149,7 @@ const DoctorAvailability = () => {
                     "/update/" + editingId,
                     {
                         method: "PUT",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
+                        headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(payload)
                     }
                 );
@@ -147,9 +158,7 @@ const DoctorAvailability = () => {
                     "/add",
                     {
                         method: "POST",
-                        headers: {
-                            "Content-Type": "application/json"
-                        },
+                        headers: { "Content-Type": "application/json" },
                         body: JSON.stringify(payload)
                     }
                 );
@@ -157,7 +166,6 @@ const DoctorAvailability = () => {
 
             setNotice(data.message);
             setNoticeType("success");
-
             setFormData(emptyForm);
             setEditingId(null);
 
@@ -169,7 +177,8 @@ const DoctorAvailability = () => {
         }
     };
 
-    // WBS 1.2.1 – EDIT SCHEDULE
+    // WBS 1.2.1 – Manage Doctor Availability
+    // Put an existing schedule into the form for editing.
     const handleEdit = (item) => {
         setEditingId(item.id);
 
@@ -185,7 +194,6 @@ const DoctorAvailability = () => {
         setNoticeType("");
     };
 
-    // WBS 1.2.1 – CANCEL EDIT
     const handleCancelEdit = () => {
         setEditingId(null);
         setFormData(emptyForm);
@@ -193,7 +201,8 @@ const DoctorAvailability = () => {
         setNoticeType("");
     };
 
-    // WBS 1.2.1 – CHANGE SCHEDULE STATUS
+    // WBS 1.2.1 – Manage Doctor Availability
+    // Change the status using the values already in the database.
     const handleStatusChange = async (item) => {
         const newStatus = item.status === "Available"
             ? "Unavailable"
@@ -207,12 +216,8 @@ const DoctorAvailability = () => {
                 "/status/" + item.id,
                 {
                     method: "PATCH",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        status: newStatus
-                    })
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ status: newStatus })
                 }
             );
 
@@ -233,8 +238,9 @@ const DoctorAvailability = () => {
             <h2>Doctor Availability</h2>
 
             <p className="availability-intro">
-                Manage only your own schedules. Dates, times, services,
-                and status are saved to the health center database.
+                Manage only your own schedules. The Available Schedules
+                section shows open slots, while My Schedules keeps every
+                status for editing.
             </p>
 
             {notice && (
@@ -243,8 +249,10 @@ const DoctorAvailability = () => {
                 </div>
             )}
 
+            {/* WBS 1.2.1 – Manage Doctor Availability */}
             <form onSubmit={handleSubmit}>
 
+                {/* WBS 1.2.1 – Manage Doctor Availability */}
                 <label>Health Service</label>
 
                 <select
@@ -308,12 +316,11 @@ const DoctorAvailability = () => {
                     <option value="Unavailable">Unavailable</option>
                 </select>
 
+                {/* WBS 1.2.1 – Manage Doctor Availability */}
                 <div className="availability-form-actions">
 
                     <button type="submit">
-                        {editingId
-                            ? "Update Availability"
-                            : "Save Availability"}
+                        {editingId ? "Update Availability" : "Save Availability"}
                     </button>
 
                     {editingId && (
@@ -330,6 +337,86 @@ const DoctorAvailability = () => {
 
             </form>
 
+            {/* WBS 1.2.2 – Display Available Schedules */}
+            <div className="available-schedules-section">
+
+                <div className="availability-section-header">
+
+                    <h3>Available Schedules</h3>
+
+                    <span className="availability-count-badge">
+                        {availableSchedules.length} Available
+                    </span>
+
+                </div>
+
+                {availableSchedules.length === 0 ? (
+
+                    <div className="availability-empty">
+                        No available schedules found.
+                    </div>
+
+                ) : (
+
+                    <div className="availability-display-grid">
+
+                        {availableSchedules.map((item) => (
+                            <div
+                                key={item.id}
+                                className="availability-card available-schedule-card"
+                            >
+
+                                <div className="availability-card-header">
+
+                                    <strong>
+                                        {String(item.available_date).slice(0, 10)}
+                                    </strong>
+
+                                    <span className="availability-status available">
+                                        {item.status}
+                                    </span>
+
+                                </div>
+
+                                <p>
+                                    <strong>Doctor:</strong>{" "}
+                                    {item.doctor_name}
+                                </p>
+
+                                <p>
+                                    <strong>Health Service:</strong>{" "}
+                                    {item.service_name || "Not assigned"}
+                                </p>
+
+                                <p>
+                                    <strong>Available Date:</strong>{" "}
+                                    {String(item.available_date).slice(0, 10)}
+                                </p>
+
+                                <p>
+                                    <strong>Start Time:</strong>{" "}
+                                    {String(item.start_time).slice(0, 5)}
+                                </p>
+
+                                <p>
+                                    <strong>End Time:</strong>{" "}
+                                    {String(item.end_time).slice(0, 5)}
+                                </p>
+
+                                <p>
+                                    <strong>Availability Status:</strong>{" "}
+                                    {item.status}
+                                </p>
+
+                            </div>
+                        ))}
+
+                    </div>
+                )}
+
+            </div>
+
+            {/* WBS 1.2.1 – Manage Doctor Availability */}
             <h3>My Schedules</h3>
 
             {availability.length === 0 ? (
@@ -409,3 +496,4 @@ const DoctorAvailability = () => {
 };
 
 export default DoctorAvailability;
+
