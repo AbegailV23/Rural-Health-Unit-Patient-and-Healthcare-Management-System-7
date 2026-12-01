@@ -157,6 +157,34 @@
     cursor: pointer;
 }
 
+.appointment-date-filter button:hover {
+    background: #1049a5;
+}
+
+/* API STATUS MESSAGES */
+
+.appointment-error,
+.appointment-loading {
+    padding: 28px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.appointment-error {
+    color: #b42318;
+    background: #fff4f3;
+    border: 1px solid #ffd5d1;
+    font-weight: 700;
+}
+
+.appointment-loading {
+    color: #54719a;
+    background: #f8fbff;
+    border: 1px dashed #d7e3f1;
+}
+
 /* APPOINTMENT HEADING */
 
 .appointment-heading {
@@ -195,6 +223,22 @@
     .appointment-item {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+    }
+
+    .appointment-date-filter {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .appointment-date-filter label {
+        margin-right: 0;
+    }
+
+    .appointment-date-filter button {
+        margin-left: 0;
     }
 }
 
