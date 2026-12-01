@@ -346,6 +346,7 @@
 
 
 /*DOCTOR AVAILABILITY */
+/* WBS 1.2.1 – Manage Doctor Availability */
 
 .availability-container {
     min-height: 100vh;
@@ -395,9 +396,22 @@
     outline: none;
 }
 
-.availability-container input:focus {
+.availability-container input:focus,
+.availability-container select:focus {
     border-color: #1765df;
     box-shadow: 0 0 0 3px rgba(23, 101, 223, 0.10);
+}
+
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* Selects use the same blue-and-white style as the date and time fields. */
+
+.availability-container select {
+    padding: 12px 14px;
+    color: #172b49;
+    background: #f8fbff;
+    border: 1px solid #c5d9f7;
+    border-radius: 8px;
+    outline: none;
 }
 
 /* SAVE BUTTON */
@@ -451,6 +465,15 @@
     line-height: 1.7;
 }
 
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* FORM ACTIONS */
+
+.availability-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 /* CHANGE STATUS BUTTON */
 
 .availability-card button {
@@ -467,17 +490,109 @@
     background: #1049a5;
 }
 
-/* MESSAGE */
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* Secondary buttons share the same shape with a lighter blue style. */
 
-.availability-container > p {
+.availability-container form button.secondary-button,
+.availability-card button.secondary-button {
     color: #1765df;
-    font-size: 14px;
+    background: #eaf3ff;
+    border: 1px solid #cfe0ff;
+}
+
+.availability-container form button.secondary-button:hover,
+.availability-card button.secondary-button:hover {
+    color: #1049a5;
+    background: #dceaff;
+}
+
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* SCHEDULE CARD HEADER AND STATUS */
+
+.availability-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.availability-card-header strong {
+    color: #172b49;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.availability-status {
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.availability-status.available {
+    color: #176b57;
+    background: #e8f7f2;
+    border: 1px solid #bfe6d8;
+}
+
+.availability-status.unavailable {
+    color: #1765df;
+    background: #eaf3ff;
+    border: 1px solid #cfe0ff;
+}
+
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* CARD ACTIONS */
+
+.availability-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+/* WBS 1.2.1 – Manage Doctor Availability */
+/* MESSAGES */
+
+.availability-intro {
+    margin: -12px 0 20px;
+    color: #647792;
+    font-size: 13px;
+}
+
+.availability-message {
+    max-width: 500px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.availability-message.success {
+    color: #176b57;
+    background: #e8f7f2;
+    border: 1px solid #bfe6d8;
+}
+
+.availability-message.error {
+    color: #b42318;
+    background: #ffe9e8;
+    border: 1px solid #ffd5d1;
 }
 
 /* EMPTY SCHEDULE */
 
-.availability-container > p:empty {
-    display: none;
+.availability-empty {
+    max-width: 500px;
+    padding: 25px;
+    color: #8795a8;
+    text-align: center;
+    background: #f8fbff;
+    border: 1px dashed #d7e3f1;
+    border-radius: 12px;
+    font-size: 13px;
 }
 
 /* RESPONSIVE */
@@ -499,4 +614,20 @@
     .availability-card {
         padding: 18px;
     }
+
+    .availability-intro {
+        margin-top: -8px;
+    }
+
+    .availability-form-actions button,
+    .availability-card-actions button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .availability-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
+

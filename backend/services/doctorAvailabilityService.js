@@ -1,4 +1,5 @@
 import * as doctorAvailability from "../models/doctorAvailability.js";
+import ValidationError from "../utils/ValidationError.js";
 
 // VALIDATE DATE AND TIME
 const validateSchedule = (data, requireService = true) => {
@@ -122,4 +123,199 @@ export const editAvailability = async (id, data) => {
     }
 
     return await doctorAvailability.updateAvailability(id, data);
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// The doctor name is always resolved from the authenticated session.
+const VALID_STATUSES = ["Available", "Unavailable"];
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Find the doctor linked to the logged-in account.
+const getDoctorNameForSession = async (doctorId) => {
+    if (!doctorId) {
+        throw new ValidationError(
+            "Doctor account is not linked to a doctor record.",
+            400
+        );
+    }
+
+    const doctor = await doctorAvailability.getDoctorNameById(doctorId);
+
+    if (!doctor) {
+        throw new ValidationError("Doctor record not found.", 404);
+    }
+
+    return doctor.doctor_name;
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Check that the selected service exists in the database.
+const checkSelectedService = async (serviceId) => {
+    if (!serviceId) {
+        throw new ValidationError("Please select a health service.", 400);
+    }
+
+    const service = await doctorAvailability.getServiceById(serviceId);
+
+    if (!service) {
+        throw new ValidationError("Selected health service does not exist.", 400);
+    }
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Turn simple validation messages into clear 400 responses for the doctor API.
+const validateDoctorSchedule = (schedule) => {
+    try {
+        validateSchedule(schedule);
+    } catch (error) {
+        throw new ValidationError(error.message, 400);
+    }
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Show only the logged-in doctor's schedules.
+export const fetchDoctorAvailability = async (doctorId) => {
+    const doctorName = await getDoctorNameForSession(doctorId);
+
+    return await doctorAvailability.getAvailabilityByDoctorName(doctorName);
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Save a new schedule for the logged-in doctor.
+export const createDoctorAvailability = async (doctorId, data) => {
+    const doctorName = await getDoctorNameForSession(doctorId);
+    const status = data.status || "Available";
+
+    if (!VALID_STATUSES.includes(status)) {
+        throw new ValidationError("Invalid availability status.", 400);
+    }
+
+    await checkSelectedService(data.service_id);
+
+    // Doctor name always comes from the session, never from the request body.
+    const schedule = {
+        ...data,
+        doctor_name: doctorName,
+        status
+    };
+
+    validateDoctorSchedule(schedule);
+
+    if (status === "Available") {
+        const conflict = await doctorAvailability.checkConflict(
+            doctorName,
+            schedule.available_date,
+            schedule.start_time,
+            schedule.end_time
+        );
+
+        if (conflict) {
+            throw new ValidationError(
+                "Doctor already has a conflicting schedule.",
+                400
+            );
+        }
+    }
+
+    return await doctorAvailability.addAvailability(schedule);
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Update only a schedule owned by the logged-in doctor.
+export const editDoctorAvailability = async (doctorId, id, data) => {
+    const doctorName = await getDoctorNameForSession(doctorId);
+
+    const existing = await doctorAvailability.getAvailabilityByIdForDoctor(
+        id,
+        doctorName
+    );
+
+    if (!existing) {
+        throw new ValidationError("Availability record not found.", 404);
+    }
+
+    const status = data.status || existing.status;
+
+    if (!VALID_STATUSES.includes(status)) {
+        throw new ValidationError("Invalid availability status.", 400);
+    }
+
+    await checkSelectedService(data.service_id);
+
+    const schedule = {
+        ...data,
+        doctor_name: doctorName,
+        status
+    };
+
+    validateDoctorSchedule(schedule);
+
+    if (status === "Available") {
+        const conflict = await doctorAvailability.checkConflict(
+            doctorName,
+            schedule.available_date,
+            schedule.start_time,
+            schedule.end_time,
+            id
+        );
+
+        if (conflict) {
+            throw new ValidationError(
+                "Doctor already has a conflicting schedule.",
+                400
+            );
+        }
+    }
+
+    return await doctorAvailability.updateAvailabilityForDoctor(
+        id,
+        doctorName,
+        schedule
+    );
+};
+
+// WBS 1.2.1 – Manage Doctor Availability
+// Change only the status of a doctor's own schedule.
+export const changeDoctorAvailabilityStatus = async (
+    doctorId,
+    id,
+    status
+) => {
+    const doctorName = await getDoctorNameForSession(doctorId);
+
+    if (!VALID_STATUSES.includes(status)) {
+        throw new ValidationError("Invalid availability status.", 400);
+    }
+
+    const existing = await doctorAvailability.getAvailabilityByIdForDoctor(
+        id,
+        doctorName
+    );
+
+    if (!existing) {
+        throw new ValidationError("Availability record not found.", 404);
+    }
+
+    if (status === "Available") {
+        const conflict = await doctorAvailability.checkConflict(
+            doctorName,
+            existing.available_date,
+            existing.start_time,
+            existing.end_time,
+            id
+        );
+
+        if (conflict) {
+            throw new ValidationError(
+                "Doctor already has a conflicting schedule.",
+                400
+            );
+        }
+    }
+
+    return await doctorAvailability.updateAvailabilityStatusForDoctor(
+        id,
+        doctorName,
+        status
+    );
 };
