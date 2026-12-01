@@ -1,4 +1,3 @@
-
 import pool from "../config/db.js";
 import ValidationError from "../utils/ValidationError.js";
 import { getDoctorNameById } from "../models/doctorAvailability.js";

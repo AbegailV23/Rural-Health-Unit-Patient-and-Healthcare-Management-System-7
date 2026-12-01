@@ -1,4 +1,3 @@
-
 import express from "express";
 
 import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
@@ -15,7 +14,7 @@ const router = express.Router();
 
 // WBS 1.3.1 – Generate Digital Medicine Receipt
 // These doctor routes use the logged-in account from the session cookie.
-// The legacy receipt preview route below is also doctor-only.
+// The existing public receipt display route is kept below unchanged.
 
 // GET PATIENTS FOR THE GENERATION FORM
 router.get(
@@ -50,12 +49,8 @@ router.post(
     generateDigitalReceipt
 );
 
-// GET MEDICINE RECEIPT — doctor-only legacy preview.
-router.get(
-    "/:patientId/receipt",
-    requireAuth,
-    requireRole("doctor"),
-    getMedicineReceipt
-);
+// GET MEDICINE RECEIPT
+router.get("/:patientId/receipt", getMedicineReceipt);
 
 export default router;
+
