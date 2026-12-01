@@ -1,34 +1,4 @@
 /* =========================================
-   SHARED APPLICATION STYLES
-   Modern Blue & White Healthcare Theme
-========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
-
-:root {
-    --primary: #1765df;
-    --primary-dark: #1049a5;
-    --light-blue: #edf5ff;
-    --text: #172b49;
-    --muted: #7d8da4;
-    --border: #e2eaf4;
-    --white: #ffffff;
-    --background: #f3f7fd;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'DM Sans', sans-serif;
-}
-
-body {
-    background: var(--background);
-    color: var(--text);
-}
-
-/* =========================================
    LOGIN AND SECURITY REQUIREMENTS
    Blue and white healthcare login design
    ========================================= */
@@ -259,8 +229,7 @@ body {
     font-weight: 700;
 }
 
-.login-field input,
-.login-field select {
+.login-field input {
     width: 100%;
     padding: 14px 15px;
     color: #203450;
@@ -276,8 +245,7 @@ body {
     color: #a8b3c2;
 }
 
-.login-field input:focus,
-.login-field select:focus {
+.login-field input:focus {
     background: white;
     border-color: var(--primary);
     box-shadow: 0 0 0 4px rgba(23, 101, 223, 0.10);
@@ -319,50 +287,6 @@ body {
     border-radius: 9px;
     font-size: 12px;
     font-weight: 700;
-}
-
-.login-success {
-    margin-top: 14px;
-    padding: 11px 13px;
-    color: #17643b;
-    background: #e9f8ef;
-    border: 1px solid #bbe8cd;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.login-card .login-link-button {
-    padding: 10px;
-    margin-top: 10px;
-    color: var(--primary);
-    background: transparent;
-    border: 1px solid #cfe0f8;
-    border-radius: 10px;
-    box-shadow: none;
-    font-size: 12px;
-}
-
-.login-card .login-link-button:hover:not(:disabled) {
-    color: var(--primary-dark);
-    background: var(--light-blue);
-    border-color: var(--primary);
-    box-shadow: none;
-    transform: none;
-}
-
-.signup-card {
-    max-width: 560px;
-}
-
-.signup-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 14px;
-}
-
-.signup-field-wide {
-    grid-column: 1 / -1;
 }
 
 .login-note {
@@ -432,40 +356,11 @@ body {
     .login-card h2 {
         font-size: 25px;
     }
-
-    .signup-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .signup-field-wide {
-        grid-column: auto;
-    }
 }
 
 .role-dashboard {
     min-height: 100vh;
     background: var(--background);
-}
-
-.sidebar-account {
-    display: grid;
-    gap: 3px;
-    padding: 10px 8px 4px;
-    color: #cfe2ff;
-}
-
-.sidebar-account span {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-}
-
-.sidebar-account strong {
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
 }
 
 .dashboard-topbar {
@@ -666,6 +561,190 @@ body {
     }
 
     .doctor-dashboard-content {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+}
+
+/* Nurse Dashboard Sidebar Navigation */
+
+.nurse-dashboard {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nurse-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 22px 14px;
+    background: #174A83;
+    border-right: 1px solid #0f3764;
+}
+
+.nurse-sidebar-title {
+    flex: 0 0 auto;
+    padding: 0 8px 16px;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    font: 800 19px/1.25 Manrope, sans-serif;
+    letter-spacing: -0.4px;
+}
+
+.nurse-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 14px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nurse-sidebar-icon {
+    flex: 0 0 18px;
+    width: 18px;
+    font-size: 15px;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.nurse-sidebar-item:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.nurse-sidebar-item.active {
+    color: #174A83;
+    background: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.nurse-sidebar-item.active .nurse-sidebar-icon {
+    opacity: 1;
+}
+
+.nurse-sidebar-footer {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.nurse-sidebar-footer .logout-error {
+    margin: 0;
+}
+
+.nurse-logout-button {
+    width: 100%;
+    padding: 10px 16px;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.nurse-logout-button:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.nurse-dashboard-content {
+    height: 100%;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 24px 5%;
+}
+
+@media (max-width: 900px) {
+    .nurse-dashboard {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .nurse-sidebar {
+        padding: 18px 10px;
+    }
+
+    .nurse-sidebar-title {
+        padding: 0 6px 14px;
+        font-size: 17px;
+    }
+
+    .nurse-sidebar-item {
+        padding: 11px 10px;
+        font-size: 12px;
+    }
+
+    .nurse-dashboard-content {
+        padding: 18px 4%;
+    }
+}
+
+@media (max-width: 600px) {
+    .nurse-dashboard {
+        grid-template-columns: 130px minmax(0, 1fr);
+    }
+
+    .nurse-sidebar {
+        gap: 8px;
+        padding: 14px 8px;
+    }
+
+    .nurse-sidebar-title {
+        padding: 0 5px 12px;
+        font-size: 14px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .nurse-sidebar-item {
+        gap: 6px;
+        padding: 10px 8px;
+        font-size: 11px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+
+    .nurse-sidebar-icon {
+        flex-basis: auto;
+        width: auto;
+        font-size: 13px;
+    }
+
+    .nurse-logout-button {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
+    .nurse-dashboard-content {
+        padding: 14px 3%;
+    }
+}
+
+@media print {
+    .nurse-dashboard {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+    }
+
+    .nurse-dashboard-content {
         height: auto !important;
         min-height: 0 !important;
         overflow: visible !important;

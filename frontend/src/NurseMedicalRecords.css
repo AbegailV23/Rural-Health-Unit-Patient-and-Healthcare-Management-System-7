@@ -32,6 +32,31 @@
     margin-bottom: 20px;
 }
 
+/* WBS 2.1.1 – Record Patient Medical Information */
+
+.medical-navigation {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.medical-link-btn {
+    padding: 10px 16px;
+    color: #1765df;
+    background: white;
+    border: 1px solid #c5d9f7;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.medical-link-btn:hover {
+    color: white;
+    background: #1765df;
+}
+
 /* MEDICAL FORM CONTAINER */
 
 .medical-form-container {
@@ -71,6 +96,7 @@
 /* INPUT AND TEXTAREA */
 
 .medical-input-group input,
+.medical-input-group select,
 .medical-input-group textarea {
     width: 100%;
     padding: 12px 14px;
@@ -94,6 +120,7 @@
 /* INPUT FOCUS */
 
 .medical-input-group input:focus,
+.medical-input-group select:focus,
 .medical-input-group textarea:focus {
     border-color: #1765df;
     box-shadow: 0 0 0 3px rgba(23, 101, 223, 0.10);
@@ -101,9 +128,37 @@
 
 /* DISABLED INPUT */
 
-.medical-input-group input:disabled {
+.medical-input-group input:disabled,
+.medical-input-group select:disabled {
     background: #eaf0f8;
     cursor: not-allowed;
+}
+
+/* WBS 2.1.1 – Record Patient Medical Information */
+
+.medical-selected-patient {
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #edf5ff;
+    border: 1px solid #cfe0ff;
+    border-radius: 12px;
+}
+
+.medical-selected-patient h4 {
+    margin-bottom: 12px;
+    color: #1765df;
+    font: 800 16px Manrope, sans-serif;
+}
+
+.medical-selected-patient p {
+    margin-bottom: 8px;
+    color: #536783;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.medical-selected-patient p strong {
+    color: #172b49;
 }
 
 /* BUTTON CONTAINER */
@@ -258,6 +313,14 @@
 
     .medical-save-btn,
     .medical-clear-btn {
+        width: 100%;
+    }
+
+    .medical-navigation {
+        justify-content: stretch;
+    }
+
+    .medical-link-btn {
         width: 100%;
     }
 }

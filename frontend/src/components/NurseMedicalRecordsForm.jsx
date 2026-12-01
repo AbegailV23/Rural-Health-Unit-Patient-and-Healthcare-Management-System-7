@@ -1,36 +1,144 @@
 // Form para mag-add at mag-update ng patient medical record
 
+// WBS 2.1.1 – Record Patient Medical Information
+// The nurse selects an existing patient instead of typing an unknown ID.
 function NurseMedicalRecordsForm({
     patientId,
     setPatientId,
     recordId,
+    setRecordId,
+    patients,
+    isLoadingPatients,
     formData,
     handleChange,
     handleSubmit,
-    clearForm
+    clearForm,
+    allowRecordIdInput
 }) {
+    const selectedPatient = patients.find((patient) => {
+        return String(patient.patient_id) === String(patientId);
+    });
+
+    const isUpdate = Boolean(recordId);
+
+    let patientName = "";
+
+    if (selectedPatient) {
+        patientName = selectedPatient.first_name || "";
+
+        if (selectedPatient.middle_name) {
+            patientName += " " + selectedPatient.middle_name;
+        }
+
+        if (selectedPatient.last_name) {
+            patientName += " " + selectedPatient.last_name;
+        }
+    }
+
     return (
         <div className="medical-form-container">
 
             <h3>
-                {recordId ? "Update Medical Record" : "Add Medical Record"}
+                {isUpdate ? "Update Medical Record" : "Add Medical Record"}
             </h3>
 
             <form onSubmit={handleSubmit}>
 
-                {/* Patient ID */}
+                {/* WBS 2.1.1 – Patient selection */}
                 <div className="medical-input-group">
-                    <label>Patient ID</label>
+                    <label>Patient</label>
 
-                    <input
-                        type="number"
-                        value={patientId}
-                        onChange={(e) => setPatientId(e.target.value)}
-                        disabled={recordId !== null}
-                        min="1"
-                        required
-                    />
+                    {isUpdate && !allowRecordIdInput ? (
+                        <input
+                            type="number"
+                            value={patientId}
+                            disabled
+                            min="1"
+                            required
+                        />
+                    ) : (
+                        <select
+                            value={patientId}
+                            onChange={(e) => setPatientId(e.target.value)}
+                            disabled={isLoadingPatients}
+                            required
+                        >
+                            <option value="">
+                                {isLoadingPatients
+                                    ? "Loading patients..."
+                                    : "Select Patient"}
+                            </option>
+
+                            {patients.map((patient) => {
+                                const optionName = [
+                                    patient.first_name,
+                                    patient.middle_name,
+                                    patient.last_name
+                                ].filter(Boolean).join(" ");
+
+                                return (
+                                    <option
+                                        key={patient.patient_id}
+                                        value={patient.patient_id}
+                                    >
+                                        {patient.patient_id} - {optionName}
+                                    </option>
+                                );
+                            })}
+                        </select>
+                    )}
                 </div>
+
+                {/* WBS 2.1.1 – Selected patient information */}
+                {selectedPatient && (
+                    <div className="medical-selected-patient">
+                        <h4>Selected Patient Information</h4>
+
+                        <p>
+                            <strong>Patient ID:</strong>{" "}
+                            {selectedPatient.patient_id}
+                        </p>
+
+                        <p>
+                            <strong>Name:</strong> {patientName}
+                        </p>
+
+                        <p>
+                            <strong>Birth Date:</strong>{" "}
+                            {String(selectedPatient.birth_date).slice(0, 10)}
+                        </p>
+
+                        <p>
+                            <strong>Gender:</strong>{" "}
+                            {selectedPatient.gender}
+                        </p>
+
+                        <p>
+                            <strong>Address:</strong>{" "}
+                            {selectedPatient.address}
+                        </p>
+
+                        <p>
+                            <strong>Contact Number:</strong>{" "}
+                            {selectedPatient.contact_number}
+                        </p>
+                    </div>
+                )}
+
+                {/* WBS 2.1.1 – Optional update record ID */}
+                {allowRecordIdInput && (
+                    <div className="medical-input-group">
+                        <label>Record ID to Update (optional)</label>
+
+                        <input
+                            type="number"
+                            value={recordId || ""}
+                            onChange={(e) => setRecordId(e.target.value)}
+                            placeholder="Leave blank to save a new record"
+                            min="1"
+                        />
+                    </div>
+                )}
 
                 {/* Visit Date */}
                 <div className="medical-input-group">
@@ -154,8 +262,9 @@ function NurseMedicalRecordsForm({
                 {/* Form Buttons */}
                 <div className="medical-buttons">
 
+                    {/* WBS 2.1.1 – Record Patient Medical Information */}
                     <button type="submit" className="medical-save-btn">
-                        {recordId ? "Update Record" : "Save Record"}
+                        {isUpdate ? "Update Medical Record" : "Save Medical Record"}
                     </button>
 
                     <button

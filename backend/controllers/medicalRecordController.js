@@ -1,4 +1,3 @@
-
 import * as medicalRecordService from "../services/medicalRecordService.js";
 
 // Kunin lahat ng medical records
@@ -27,7 +26,21 @@ export const getRecordsByPatient = async (req, res) => {
     }
 };
 
-// Magdagdag ng medical record
+// WBS 2.1.1 – Record Patient Medical Information
+// Sends the existing patient list used by the nurse recording form.
+export const getPatientsForSelection = async (req, res) => {
+    try {
+        const patients = await medicalRecordService.fetchPatientsForSelection();
+
+        res.status(200).json(patients);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: error.message });
+    }
+};
+
+// WBS 2.1.1 – Record Patient Medical Information
+// Validation errors return 400; database or server errors return 500.
 export const addRecord = async (req, res) => {
     try {
         const recordData = req.body;
@@ -40,7 +53,10 @@ export const addRecord = async (req, res) => {
         });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ message: error.message });
+
+        const status = error.status || error.statusCode || 500;
+
+        res.status(status).json({ message: error.message });
     }
 };
 
@@ -58,7 +74,10 @@ export const updateRecord = async (req, res) => {
         res.status(200).json({ message: result });
     } catch (error) {
         console.log(error);
-        res.status(500).json({ message: error.message });
+
+        const status = error.status || error.statusCode || 500;
+
+        res.status(status).json({ message: error.message });
     }
 };
 
