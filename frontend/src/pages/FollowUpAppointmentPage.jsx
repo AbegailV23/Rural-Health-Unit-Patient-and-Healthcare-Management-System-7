@@ -7,6 +7,7 @@ import FollowUpAppointmentList from "../components/FollowUpAppointmentList";
 
 import "../FollowUpAppointment.css";
 
+// WBS 2.2.1 – Manage Follow-up Appointment Schedules
 // Backend API address.
 const API_URL = "http://localhost:3000/follow-up-appointments";
 
@@ -33,15 +34,21 @@ function FollowUpAppointmentPage() {
     // Gets all appointments from the backend.
     const fetchAppointments = async () => {
         try {
-            const response = await fetch(`${API_URL}/daily`);
+            const response = await fetch(`${API_URL}/daily`, {
+                credentials: "include"
+            });
             const result = await response.json();
 
-            if (result.success) {
-                setDailySchedules(result.data);
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to load appointments."
+                );
             }
 
+            setDailySchedules(result.data);
+
         } catch (error) {
-            setMessage("Unable to load appointments.");
+            setMessage(error.message || "Unable to load appointments.");
         }
     };
 
@@ -90,6 +97,7 @@ function FollowUpAppointmentPage() {
                 headers: {
                     "Content-Type": "application/json"
                 },
+                credentials: "include",
                 body: JSON.stringify(formData)
             });
 
