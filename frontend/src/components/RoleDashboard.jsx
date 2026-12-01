@@ -1,4 +1,6 @@
+// ==========================================
 // Login and Security Requirements - Role-based dashboard access
+// ==========================================
 // Only the pages assigned to the logged-in role are rendered.
 
 import { useState } from "react";
@@ -54,16 +56,9 @@ const patientPages = [
 ];
 
 const pagesByRole = {
-    nurse: [
-        NurseMedicalRecordsPage,
-        FollowUpAppointmentPage
-    ],
-    patient: [
-        PatientAvailabilityPage
-    ],
-    pharmacist: [
-        PharmacistDashboard
-    ]
+    nurse: nursePages,
+    patient: patientPages,
+    pharmacist: [{ key: "medicine-inventory", Component: PharmacistDashboard }]
 };
 
 function RoleDashboard({ user, onLogout, logoutError }) {
@@ -71,24 +66,14 @@ function RoleDashboard({ user, onLogout, logoutError }) {
     const role = user.dashboard || user.role;
     const isDoctor = role === "doctor";
     const pages = isDoctor ? doctorPages : pagesByRole[role];
+    const displayName =
+        user.display_name ||
+        (role === "patient" ? user.full_name : user.dashboard_title) ||
+        "Unknown";
 
     // Doctor Dashboard Sidebar Navigation
     // Appointment records are shown first after doctor login.
     const [activeDoctorPage, setActiveDoctorPage] = useState("appointments");
-
-    // Nurse Sidebar Navigation
-    // Medical records are shown first after nurse login.
-    const [activeNursePage, setActiveNursePage] = useState("medical-records");
-
-    // Patient Sidebar Navigation
-    // Appointment booking is shown first after patient login.
-    const [activePatientPage, setActivePatientPage] = useState("appointment");
-
-    // Pharmacist Sidebar Navigation
-    // Medicine Inventory is shown first after pharmacist login.
-    const [activePharmacistPage, setActivePharmacistPage] = useState(
-        "medicine-inventory"
-    );
 
     if (!pages) {
         return (
@@ -100,18 +85,83 @@ function RoleDashboard({ user, onLogout, logoutError }) {
         );
     }
 
-    const dashboardTitle = (
-        <div>
-            <h1>{user.dashboard_title} Dashboard</h1>
-            <p>Welcome, {user.full_name}</p>
+    // Doctor Dashboard Sidebar Navigation
+    // Show only the selected doctor module beside the sidebar.
+    if (isDoctor) {
+        const activePage =
+            doctorPages.find((item) => item.key === activeDoctorPage) ||
+            doctorPages[0];
+        const ActivePage = activePage.Component;
+
+        return (
+            <div className="role-dashboard doctor-dashboard">
+                <aside className="doctor-sidebar">
+                    <h1 className="doctor-sidebar-title">Doctor Dashboard</h1>
+
+                    <div className="sidebar-account">
+                        <span>Signed in as</span>
+                        <strong>{displayName}</strong>
+                    </div>
+
+                    {doctorPages.map((item) => (
+                        <button
+                            type="button"
+                            key={item.key}
+                            className={
+                                "doctor-sidebar-item" +
+                                (activeDoctorPage === item.key ? " active" : "")
+                            }
+                            onClick={() => setActiveDoctorPage(item.key)}
+                        >
+                            {item.label}
+                        </button>
+                    ))}
+
+                    <div className="doctor-sidebar-footer">
+                        {logoutError && (
+                            <span className="logout-error">{logoutError}</span>
+                        )}
+                        <button
+                            type="button"
+                            className="doctor-logout-button"
+                            onClick={onLogout}
+                        >
+                            Log out
+                        </button>
+                    </div>
+                </aside>
+
+                <main className="dashboard-content doctor-dashboard-content">
+                    <ActivePage />
+                </main>
+            </div>
+        );
+    }
+
+    // Existing nurse, patient and pharmacist modules are kept available.
+    return (
+        <div className="role-dashboard">
+            <div className="dashboard-topbar">
+                <div>
+                    <h1>{user.dashboard_title} Dashboard</h1>
+                    <p>Welcome, {user.full_name}</p>
+                </div>
+                <div className="dashboard-actions">
+                    {logoutError && (
+                        <span className="logout-error">{logoutError}</span>
+                    )}
+                    <button type="button" onClick={onLogout}>Log out</button>
+                </div>
+            </div>
+
+            <main className="dashboard-content">
+                {pages.map((item) => {
+                    const Page = item.Component;
+                    return <Page key={item.key} />;
+                })}
+            </main>
         </div>
     );
+}
 
-    const dashboardLogout = (
-        <div className="dashboard-actions">
-            {logoutError && <span className="logout-error">{logoutError}</span>}
-            <button type="button" onClick={onLogout}>Log out</button>
-        </div>
-    );
-
-}export default RoleDashboard;
+export default RoleDashboard;
