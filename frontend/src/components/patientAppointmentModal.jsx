@@ -3,6 +3,10 @@ const PatientAppointmentModal = ({
     selectedDoctor,
     selectedDate,
     selectedTime,
+    patientName,
+    setPatientName,
+    isSaving,
+    bookingError,
     onClose,
     onConfirm
 }) => {
@@ -34,6 +38,24 @@ const PatientAppointmentModal = ({
                     Please review your appointment details.
                 </p>
 
+                <label className="modal-label">
+                    Patient Name
+                </label>
+
+                <input
+                    className="modal-input"
+                    type="text"
+                    value={patientName}
+                    onChange={(e) => setPatientName(e.target.value)}
+                    placeholder="Enter patient name"
+                />
+
+                {bookingError && (
+                    <p className="modal-error">
+                        {bookingError}
+                    </p>
+                )}
+
                 <div className="appointment-details">
 
                     <div className="detail-row">
@@ -62,6 +84,7 @@ const PatientAppointmentModal = ({
                     <button
                         className="modal-cancel"
                         onClick={onClose}
+                        disabled={isSaving}
                     >
                         Cancel
                     </button>
@@ -69,8 +92,11 @@ const PatientAppointmentModal = ({
                     <button
                         className="modal-confirm"
                         onClick={onConfirm}
+                        disabled={isSaving || !patientName.trim()}
                     >
-                        Confirm Appointment
+                        {isSaving
+                            ? "Saving..."
+                            : "Confirm Appointment"}
                     </button>
                 </div>
 

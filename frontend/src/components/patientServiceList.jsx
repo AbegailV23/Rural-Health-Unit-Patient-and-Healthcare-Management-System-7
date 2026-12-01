@@ -1,11 +1,10 @@
 const PatientServiceList = ({ selectedService, setSelectedService }) => {
 
     const services = [
-        "Immunization",
-        "Dental",
-        "Pregnancy",
-        "Medical",
-        "Vaccination"
+        "General Consultation",
+        "Dental Services",
+        "Maternal Care",
+        "Immunization"
     ];
 
     return (

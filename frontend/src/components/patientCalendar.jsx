@@ -1,7 +1,12 @@
-
 import { useState } from "react";
 
-const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
+const PatientCalendar = ({
+    slots,
+    selectedDate,
+    setSelectedDate,
+    selectedDoctor,
+    selectedService
+}) => {
 
     const months = [
         { name: "November", year: 2026, month: 10 },
@@ -22,6 +27,19 @@ const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
 
     const [monthIndex, setMonthIndex] = useState(0);
 
+    // Get today's date
+    const today = new Date();
+
+    const todayString =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    // Check if the date is already past
+    const isPastDate = (dateString) => {
+        return dateString < todayString;
+    };
+
     const currentMonth = months[monthIndex];
 
     const firstDay = new Date(
@@ -36,47 +54,52 @@ const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
         0
     ).getDate();
 
-    const novemberDays = [
-        { date: 17, status: "Few Left", slots: "1 left" },
-        { date: 18, status: "Open", slots: "13 open" },
-        { date: 19, status: "Few Left", slots: "3 left" },
-        { date: 20, status: "Open", slots: "13 open" },
-        { date: 21, status: "Off", slots: "" },
-        { date: 22, status: "Off", slots: "" },
-        { date: 23, status: "Open", slots: "7 open" },
-        { date: 24, status: "Open", slots: "7 open" },
-        { date: 25, status: "Open", slots: "7 open" },
-        { date: 26, status: "Open", slots: "8 open" },
-        { date: 27, status: "Open", slots: "8 open" },
-        { date: 28, status: "Off", slots: "" },
-        { date: 29, status: "Off", slots: "" },
-        { date: 30, status: "Off", slots: "" }
-    ];
+    // Match service with database service ID
+    const serviceIds = {
+        "General Consultation": 1,
+        "Dental Services": 2,
+        "Maternal Care": 3,
+        "Immunization": 4
+    };
+
+    const selectedServiceId = serviceIds[selectedService];
 
     const days = [];
 
     for (let i = 0; i < firstDay; i++) {
-        days.push({ date: "", status: "Blank", slots: "" });
+        days.push({ date: "", dateString: "", status: "Blank", slots: "" });
     }
 
     for (let i = 1; i <= totalDays; i++) {
 
-        let dayStatus = "Open";
+        let dayStatus = "Off";
         let daySlots = "";
 
-        if (monthIndex === 0) {
-            const existingDay = novemberDays.find(
-                (day) => day.date === i
-            );
+        const dateString =
+            currentMonth.year + "-" +
+            String(currentMonth.month + 1).padStart(2, "0") + "-" +
+            String(i).padStart(2, "0");
 
-            if (i >= 17 && existingDay) {
-                dayStatus = existingDay.status;
-                daySlots = existingDay.slots;
-            }
+        // Get slots for this date, doctor and service
+        const dateSlots = slots.filter((slot) =>
+            String(slot.available_date).slice(0, 10) === dateString &&
+            slot.doctor_name === selectedDoctor &&
+            Number(slot.service_id) === selectedServiceId
+        );
+
+        // Count available slots
+        const openSlots = dateSlots.filter(
+            (slot) => slot.status === "Available"
+        ).length;
+
+        if (openSlots > 0) {
+            dayStatus = openSlots <= 2 ? "Few Left" : "Open";
+            daySlots = openSlots + " open";
         }
 
         days.push({
             date: i,
+            dateString: dateString,
             status: dayStatus,
             slots: daySlots
         });
@@ -88,11 +111,12 @@ const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
     };
 
     const selectDate = (day) => {
-        const year = currentMonth.year;
-        const month = String(currentMonth.month + 1).padStart(2, "0");
-        const date = String(day).padStart(2, "0");
 
-        setSelectedDate(`${year}-${month}-${date}`);
+        if (day.status === "Off" || day.status === "Blank") {
+            return;
+        }
+
+        setSelectedDate(day.dateString);
     };
 
     return (
@@ -136,13 +160,13 @@ const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
                         key={index}
                         disabled={
                             day.status === "Off" ||
-                            day.status === "Blank"
+                            day.status === "Blank" ||
+                            isPastDate(day.dateString)
                         }
                         className={
                             day.status === "Blank"
                                 ? "calendar-day blank"
-                                : selectedDate ===
-                                  `${currentMonth.year}-${String(currentMonth.month + 1).padStart(2, "0")}-${String(day.date).padStart(2, "0")}`
+                                : selectedDate === day.dateString
                                 ? "calendar-day selected"
                                 : day.status === "Few Left"
                                 ? "calendar-day few-left"
@@ -150,7 +174,7 @@ const PatientCalendar = ({ selectedDate, setSelectedDate }) => {
                                 ? "calendar-day off"
                                 : "calendar-day"
                         }
-                        onClick={() => selectDate(day.date)}
+                        onClick={() => selectDate(day)}
                     >
                         <strong>{day.date}</strong>
                         <span>{day.slots}</span>

@@ -709,6 +709,36 @@ button {
     text-align: right;
 }
 
+.modal-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    color: var(--text);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.modal-input:focus {
+    border-color: var(--primary);
+}
+
+.modal-error {
+    margin-bottom: 14px;
+    color: #c0392b;
+    font-size: 12px;
+}
+
 .modal-actions {
     display: flex;
     gap: 12px;
@@ -722,6 +752,11 @@ button {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+}
+
+.modal-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .modal-cancel {
