@@ -5,7 +5,15 @@ import { requireAuth, requireRole } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 // WBS 4.2.1 – Record Patient Medicine Administration
-// Only authenticated pharmacists may load patients and save administration records.
+// WBS 4.2.2 – Retrieve and display medicine administration records.
+// Only authenticated pharmacists may access any administration endpoint.
+router.get(
+    "/",
+    requireAuth,
+    requireRole("pharmacist"),
+    medicineAdministrationController.getRecords
+);
+
 router.get(
     "/patients",
     requireAuth,
