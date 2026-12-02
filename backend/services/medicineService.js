@@ -1,8 +1,29 @@
 import * as medicineModel from "../models/medicineModel.js";
 import ValidationError from "../utils/ValidationError.js";
 
+// WBS 4.1.2 – Monitor Medicine Stock Availability
+// Stock status is calculated from the quantity already stored in the medicine table.
+function getStockStatus(quantity) {
+    const value = Number(quantity);
+
+    if (value === 0) {
+        return "Out of Stock";
+    }
+
+    if (value <= 10) {
+        return "Low Stock";
+    }
+
+    return "Available";
+}
+
 export async function fetchAllMedicines() {
-    return await medicineModel.fetchAllMedicines();
+    const medicines = await medicineModel.fetchAllMedicines();
+
+    return medicines.map((medicine) => {
+        medicine.stock_status = getStockStatus(medicine.quantity);
+        return medicine;
+    });
 }
 
 export async function createMedicine(medicine) {
@@ -60,6 +81,9 @@ export async function editQuantity(id, quantity) {
 
     if (
         quantity === undefined ||
+        quantity === null ||
+        (typeof quantity !== "number" && typeof quantity !== "string") ||
+        String(quantity).trim() === "" ||
         !Number.isInteger(Number(quantity)) ||
         Number(quantity) < 0
     ) {
