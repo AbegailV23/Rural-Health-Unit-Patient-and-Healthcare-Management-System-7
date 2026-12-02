@@ -13,6 +13,19 @@ export async function getPatients(req, res) {
     }
 }
 
+// WBS 4.2.2 – Retrieve and display medicine administration records.
+export async function getRecords(req, res) {
+    try {
+        const records = await medicineAdministrationService.fetchRecords(req.query);
+
+        res.status(200).json(records);
+    } catch (error) {
+        res.status(error.statusCode || 500).json({
+            message: error.message
+        });
+    }
+}
+
 export async function saveAdministration(req, res) {
     try {
         await medicineAdministrationService.recordMedicineAdministration(
