@@ -1,11 +1,11 @@
-
 import React, { useState, useEffect } from "react";
 
 import MedicineHeader from "../components/pharmacistMedicineHeader.jsx";
 import MedicineForm from "../components/pharmacistMedicineForm.jsx";
 import MedicineList from "../components/pharmacistMedicineList.jsx";
+import "../style/pharmacistMedicine.css";
 
-const API_URL = "http://127.0.0.1:3000/medicine";
+const API_URL = "http://localhost:3000/medicine";
 
 export default function PharmacistDashboard() {
     const [medicines, setMedicines] = useState([]);
@@ -22,7 +22,9 @@ export default function PharmacistDashboard() {
 
     async function getData() {
         try {
-            const response = await fetch(API_URL);
+            const response = await fetch(API_URL, {
+                credentials: "include"
+            });
             const data = await response.json();
 
             setMedicines(data);
@@ -45,6 +47,7 @@ export default function PharmacistDashboard() {
         try {
             const response = await fetch(url, {
                 method: method,
+                credentials: "include",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -93,7 +96,8 @@ export default function PharmacistDashboard() {
         if (window.confirm("Are you sure you want to delete this medicine?")) {
             try {
                 const response = await fetch(`${API_URL}/${id}`, {
-                    method: "DELETE"
+                    method: "DELETE",
+                    credentials: "include"
                 });
 
                 const data = await response.json();
