@@ -14,6 +14,7 @@ import PatientAvailabilityPage from "../pages/patientAvailabilityPage.jsx";
 import DoctorPrescriptionPage from "../pages/DoctorPrescriptionPage.jsx";
 import NurseSidebar from "./NurseSidebar.jsx";
 import PatientSidebar from "./PatientSidebar.jsx";
+import PharmacistSidebar from "./PharmacistSidebar.jsx";
 
 // Doctor Dashboard Sidebar Navigation
 // Doctor modules are listed here so only the selected module is shown.
@@ -75,6 +76,10 @@ function RoleDashboard({ user, onLogout, logoutError }) {
     const role = user.dashboard || user.role;
     const isDoctor = role === "doctor";
     const pages = isDoctor ? doctorPages : pagesByRole[role];
+    const displayName =
+        user.display_name ||
+        (role === "patient" ? user.full_name : user.dashboard_title) ||
+        "Unknown";
 
     // Doctor Dashboard Sidebar Navigation
     // Appointment records are shown first after doctor login.
@@ -87,6 +92,12 @@ function RoleDashboard({ user, onLogout, logoutError }) {
     // Patient Sidebar Navigation
     // Appointment booking is shown first after patient login.
     const [activePatientPage, setActivePatientPage] = useState("appointment");
+
+    // Pharmacist Sidebar Navigation
+    // Medicine Inventory is shown first after pharmacist login.
+    const [activePharmacistPage, setActivePharmacistPage] = useState(
+        "medicine-inventory"
+    );
 
     if (!pages) {
         return (
@@ -101,7 +112,7 @@ function RoleDashboard({ user, onLogout, logoutError }) {
     const dashboardTitle = (
         <div>
             <h1>{user.dashboard_title} Dashboard</h1>
-            <p>Welcome, {user.full_name}</p>
+            <p>Welcome, {displayName}</p>
         </div>
     );
 
@@ -124,6 +135,11 @@ function RoleDashboard({ user, onLogout, logoutError }) {
             <div className="role-dashboard doctor-dashboard">
                 <aside className="doctor-sidebar">
                     <h1 className="doctor-sidebar-title">Doctor Dashboard</h1>
+
+                    <div className="sidebar-account">
+                        <span>Signed in as</span>
+                        <strong>{displayName}</strong>
+                    </div>
 
                     {doctorPages.map((item) => (
                         <button
@@ -175,6 +191,7 @@ function RoleDashboard({ user, onLogout, logoutError }) {
                     onSelect={setActiveNursePage}
                     onLogout={onLogout}
                     logoutError={logoutError}
+                    displayName={displayName}
                 />
 
                 <main className="dashboard-content nurse-dashboard-content">
@@ -199,10 +216,31 @@ function RoleDashboard({ user, onLogout, logoutError }) {
                     onSelect={setActivePatientPage}
                     onLogout={onLogout}
                     logoutError={logoutError}
+                    displayName={displayName}
                 />
 
                 <main className="dashboard-content patient-dashboard-content">
                     <ActivePage />
+                </main>
+            </div>
+        );
+    }
+
+    // Pharmacist Sidebar Navigation
+    // Show only the selected pharmacist module beside the sidebar.
+    if (role === "pharmacist") {
+        return (
+            <div className="role-dashboard pharmacist-sidebar-dashboard">
+                <PharmacistSidebar
+                    activeKey={activePharmacistPage}
+                    onSelect={setActivePharmacistPage}
+                    onLogout={onLogout}
+                    logoutError={logoutError}
+                    displayName={displayName}
+                />
+
+                <main className="dashboard-content pharmacist-dashboard-content">
+                    <PharmacistDashboard activeKey={activePharmacistPage} />
                 </main>
             </div>
         );
@@ -225,4 +263,3 @@ function RoleDashboard({ user, onLogout, logoutError }) {
 }
 
 export default RoleDashboard;
-
