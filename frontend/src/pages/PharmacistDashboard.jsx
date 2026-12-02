@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import MedicineHeader from "../components/pharmacistMedicineHeader.jsx";
 import MedicineForm from "../components/pharmacistMedicineForm.jsx";
 import MedicineList from "../components/pharmacistMedicineList.jsx";
+
 import "../style/pharmacistMedicine.css";
 
 const API_URL = "http://localhost:3000/medicine";
@@ -117,10 +118,52 @@ export default function PharmacistDashboard() {
         }
     }
 
+    // WBS 4.1.2 – Summary cards use stock statuses returned by the backend.
+    const stockCounts = {
+        available: medicines.filter(
+            (medicine) => medicine.stock_status === "Available"
+        ).length,
+        lowStock: medicines.filter(
+            (medicine) => medicine.stock_status === "Low Stock"
+        ).length,
+        outOfStock: medicines.filter(
+            (medicine) => medicine.stock_status === "Out of Stock"
+        ).length
+    };
+
     return (
         <div className="pharmacist-dashboard">
 
             <MedicineHeader />
+
+            <div className="stock-summary">
+                <div className="summary-card available">
+                    <div className="summary-details">
+                        <span className="summary-label">Available</span>
+                        <strong className="summary-value">
+                            {stockCounts.available}
+                        </strong>
+                    </div>
+                </div>
+
+                <div className="summary-card low-stock">
+                    <div className="summary-details">
+                        <span className="summary-label">Low Stock</span>
+                        <strong className="summary-value">
+                            {stockCounts.lowStock}
+                        </strong>
+                    </div>
+                </div>
+
+                <div className="summary-card out-of-stock">
+                    <div className="summary-details">
+                        <span className="summary-label">Out of Stock</span>
+                        <strong className="summary-value">
+                            {stockCounts.outOfStock}
+                        </strong>
+                    </div>
+                </div>
+            </div>
 
             <div className="pharmacist-content">
 

@@ -1,5 +1,38 @@
 import React from "react";
 
+import "../style/medicineStock.css";
+import "../style/pharmacistMedicine.css";
+
+// WBS 4.1.2 – Stock status comes from the backend when available.
+// The fallback keeps the list correct if an older API response is used.
+function getStockStatus(medicine) {
+    if (medicine.stock_status) {
+        return medicine.stock_status;
+    }
+
+    if (Number(medicine.quantity) === 0) {
+        return "Out of Stock";
+    }
+
+    if (Number(medicine.quantity) <= 10) {
+        return "Low Stock";
+    }
+
+    return "Available";
+}
+
+function getStockClass(status) {
+    if (status === "Out of Stock") {
+        return "out-of-stock";
+    }
+
+    if (status === "Low Stock") {
+        return "low-stock";
+    }
+
+    return "available";
+}
+
 export default function MedicineList({
     medicines,
     handleEdit,
@@ -13,41 +46,50 @@ export default function MedicineList({
                 <p>No medicine records available.</p>
             ) : (
                 <div className="medicine-grid">
-                    {medicines.map((medicine) => (
-                        <div className="medicine-card" key={medicine.id}>
-                            <h3>{medicine.name}</h3>
+                    {medicines.map((medicine) => {
+                        const status = getStockStatus(medicine);
+                        const statusClass = getStockClass(status);
 
-                            <p>Category: {medicine.category}</p>
-                            <p>Quantity: {medicine.quantity}</p>
-                            <p>
-                                Expiration:{" "}
-                                {String(medicine.expiration).slice(0, 10)}
-                            </p>
-                            <p>Description: {medicine.description}</p>
+                        return (
+                            <div className="medicine-card" key={medicine.id}>
+                                <h3>{medicine.name}</h3>
 
-                            <p>
-                                Status:{" "}
-                                {medicine.quantity === 0
-                                    ? "Out of Stock"
-                                    : medicine.quantity <= 10
-                                    ? "Low Stock"
-                                    : "Available"}
-                            </p>
+                                <p>Category: {medicine.category}</p>
+                                <p>Quantity: {medicine.quantity}</p>
+                                <p>
+                                    Expiration:{" "}
+                                    {String(medicine.expiration).slice(0, 10)}
+                                </p>
+                                <p>Description: {medicine.description}</p>
 
-                            <div className="medicine-actions">
-                                <button onClick={() => handleEdit(medicine)}>
-                                    Edit
-                                </button>
+                                <p>
+                                    Status:{" "}
+                                    <span
+                                        className={
+                                            "stock-status " + statusClass
+                                        }
+                                    >
+                                        {status}
+                                    </span>
+                                </p>
 
-                                <button
-                                    className="delete-button"
-                                    onClick={() => handleDelete(medicine.id)}
-                                >
-                                    Delete
-                                </button>
+                                <div className="medicine-actions">
+                                    <button onClick={() => handleEdit(medicine)}>
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        className="delete-button"
+                                        onClick={() =>
+                                            handleDelete(medicine.id)
+                                        }
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
         </div>
