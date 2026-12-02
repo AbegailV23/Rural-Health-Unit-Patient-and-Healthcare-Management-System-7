@@ -3,12 +3,17 @@ import React, { useState, useEffect } from "react";
 import MedicineHeader from "../components/pharmacistMedicineHeader.jsx";
 import MedicineForm from "../components/pharmacistMedicineForm.jsx";
 import MedicineList from "../components/pharmacistMedicineList.jsx";
+import PharmacistMedicineAdministrationForm from "../components/pharmacistMedicineAdministrationForm.jsx";
 
 import "../style/pharmacistMedicine.css";
 
 const API_URL = "http://localhost:3000/medicine";
 
-export default function PharmacistDashboard() {
+export default function PharmacistDashboard({ activeKey } = {}) {
+    const showInventory = !activeKey || activeKey === "medicine-inventory";
+    const showAdministration =
+        !activeKey || activeKey === "medicine-administration";
+
     const [medicines, setMedicines] = useState([]);
 
     const [form, setForm] = useState({
@@ -134,53 +139,70 @@ export default function PharmacistDashboard() {
     return (
         <div className="pharmacist-dashboard">
 
-            <MedicineHeader />
+            {showInventory && (
+            <section className="medicine-inventory-section">
+                <MedicineHeader />
 
-            <div className="stock-summary">
-                <div className="summary-card available">
-                    <div className="summary-details">
-                        <span className="summary-label">Available</span>
-                        <strong className="summary-value">
-                            {stockCounts.available}
-                        </strong>
+                <div className="stock-summary">
+                    <div className="summary-card available">
+                        <div className="summary-details">
+                            <span className="summary-label">Available</span>
+                            <strong className="summary-value">
+                                {stockCounts.available}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div className="summary-card low-stock">
+                        <div className="summary-details">
+                            <span className="summary-label">Low Stock</span>
+                            <strong className="summary-value">
+                                {stockCounts.lowStock}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div className="summary-card out-of-stock">
+                        <div className="summary-details">
+                            <span className="summary-label">Out of Stock</span>
+                            <strong className="summary-value">
+                                {stockCounts.outOfStock}
+                            </strong>
+                        </div>
                     </div>
                 </div>
 
-                <div className="summary-card low-stock">
-                    <div className="summary-details">
-                        <span className="summary-label">Low Stock</span>
-                        <strong className="summary-value">
-                            {stockCounts.lowStock}
-                        </strong>
+                <div className="pharmacist-content">
+
+                    <MedicineForm
+                        form={form}
+                        setForm={setForm}
+                        handleSubmit={handleSubmit}
+                        editing={editing}
+                    />
+
+                    <MedicineList
+                        medicines={medicines}
+                        handleEdit={handleEdit}
+                        handleDelete={handleDelete}
+                    />
+
+                </div>
+            </section>
+            )}
+
+            {showAdministration && (
+            <section className="medicine-administration-section">
+                <div className="medicine-header">
+                    <div>
+                        <h1>Medicine Administration Records</h1>
+                        <p>Record medicines given or administered to patients.</p>
                     </div>
                 </div>
 
-                <div className="summary-card out-of-stock">
-                    <div className="summary-details">
-                        <span className="summary-label">Out of Stock</span>
-                        <strong className="summary-value">
-                            {stockCounts.outOfStock}
-                        </strong>
-                    </div>
-                </div>
-            </div>
-
-            <div className="pharmacist-content">
-
-                <MedicineForm
-                    form={form}
-                    setForm={setForm}
-                    handleSubmit={handleSubmit}
-                    editing={editing}
-                />
-
-                <MedicineList
-                    medicines={medicines}
-                    handleEdit={handleEdit}
-                    handleDelete={handleDelete}
-                />
-
-            </div>
+                <PharmacistMedicineAdministrationForm onSaved={getData} />
+            </section>
+            )}
         </div>
     );
 }

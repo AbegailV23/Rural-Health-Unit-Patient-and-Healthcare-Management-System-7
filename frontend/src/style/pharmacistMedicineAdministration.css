@@ -1,0 +1,159 @@
+/* =========================================
+   WBS 4.2.1 – MEDICINE ADMINISTRATION
+   Dedicated styles for the pharmacist form
+   ========================================= */
+
+.medicine-administration {
+    margin-bottom: 25px;
+}
+
+.administration-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #dfe7f1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(30, 65, 115, 0.05);
+}
+
+.administration-heading {
+    margin-bottom: 22px;
+}
+
+.administration-heading h2 {
+    margin: 0 0 8px;
+    color: #172b49;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.administration-heading p {
+    margin: 0;
+    color: #52677f;
+    font-size: 13px;
+}
+
+.administration-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.administration-message.success {
+    color: #167547;
+    background: #e8f8ef;
+    border: 1px solid #b8e5cc;
+}
+
+.administration-message.error {
+    color: #b42318;
+    background: #ffe9e8;
+    border: 1px solid #f4c4bf;
+}
+
+.administration-loading {
+    margin: 0;
+    color: #52677f;
+    font-size: 13px;
+}
+
+.administration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.administration-field.full {
+    grid-column: 1 / -1;
+}
+
+.administration-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #172b49;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.administration-field input,
+.administration-field select,
+.administration-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: #172b49;
+    background: #ffffff;
+    border: 1px solid #cfdae8;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.administration-field textarea {
+    resize: vertical;
+}
+
+.administration-field input:focus,
+.administration-field select:focus,
+.administration-field textarea:focus {
+    border-color: #2f6fb5;
+    box-shadow: 0 0 0 3px rgba(47, 111, 181, 0.12);
+}
+
+.administration-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.administration-submit {
+    padding: 12px 20px;
+    color: #ffffff;
+    background: #1d5fa8;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.administration-submit:hover:not(:disabled) {
+    background: #174d89;
+}
+
+.administration-submit:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.administration-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+@media (max-width: 800px) {
+    .administration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .administration-field.full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .medicine-administration {
+        margin-bottom: 18px;
+    }
+
+    .administration-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .administration-heading h2 {
+        font-size: 19px;
+    }
+}

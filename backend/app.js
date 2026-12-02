@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import medicineRoutes from "./routes/medicineRoutes.js";
+import medicineAdministrationRoutes from "./routes/medicineAdministrationRoutes.js";
 import appointmentRoutes from "./routes/appointmentRoutes.js";
 import doctorAvailabilityRoutes from "./routes/doctorAvailabilityRoutes.js";
 import medicalRecordRoutes from "./routes/medicalRecordRoutes.js";
@@ -30,6 +31,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 
 app.use("/medicine", medicineRoutes);
+app.use("/medicine-administration", medicineAdministrationRoutes);
 app.use("/appointment", appointmentRoutes);
 app.use("/availability", doctorAvailabilityRoutes);
 app.use("/medical-records", medicalRecordRoutes);
